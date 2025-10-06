@@ -13,8 +13,26 @@ use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\SessionVerifyController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\SalesmanTaskController;
 use Illuminate\Http\Request;
+
 // Public Route
+Route::middleware(['auth'])->group(function() {
+    Route::get('salesman-tasks/create', [SalesmanTaskController::class, 'create'])->name('salesman-tasks.create');
+    Route::post('salesman-tasks/store', [SalesmanTaskController::class, 'store'])->name('salesman-tasks.store');
+    Route::get('salesman-tasks/{task}', [SalesmanTaskController::class, 'show'])->name('salesman-tasks.show');
+});
+Route::get('task-approval/{progressId}/{action}', [SalesmanTaskController::class, 'taskApproval'])
+    ->name('task.approval');
+
+Route::get('/salesman-tasks', [SalesmanTaskController::class, 'index'])->name('salesman-tasks.index');
+Route::get('/salesman-tasks/user/{id}', [SalesmanTaskController::class, 'userTasks'])->name('salesman-tasks.user');
+
+
+Route::middleware(['auth'])->group(function() {
+    Route::get('my-tasks', [SalesmanTaskController::class, 'myTasks'])->name('salesman-tasks.my-tasks'); // new function
+    Route::post('my-tasks/{task}/progress', [SalesmanTaskController::class, 'progress'])->name('salesman-tasks.progress');
+});
 Route::get('/all-routes', function () {
     $routeCollection = Route::getRoutes();
     return view('all-routes', compact('routeCollection'));
