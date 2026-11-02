@@ -1,605 +1,627 @@
+
+@extends('employeeheader')
+
+@section('title', 'Salary Slips')
+
+@section('content')
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Policy</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+    <title>synergyflow - Office Policy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary: #4361ee;
-            --primary-dark: #3a56d4;
-            --text: #2b2d42;
-            --text-light: #8d99ae;
-            --bg: #f8f9fa;
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --border: #e9ecef;
-            --error: #ef233c;
-            --section-bg: rgba(67, 97, 238, 0.05);
-            --success: #4caf50;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
         }
 
-        
+        :root {
+            --primary: #1a3a8f;
+            --primary-light: #2c5aa0;
+            --secondary: #f8f9fa;
+            --accent: #ff6b35;
+            --text: #333;
+            --text-light: #666;
+            --border: #e0e0e0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
 
         body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background: var(--bg);
+            background-color: #f5f7fa;
             color: var(--text);
-            transition: background 0.3s ease;
             line-height: 1.6;
         }
 
-        .policy-portal {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+       
+        /* Policy Sections */
+        .policy-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .policy-card {
+            background: white;
+            border-radius: 12px;
             overflow: hidden;
-            padding: 2rem 0;
-        }
-
-  
-
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-
-
-
-        /* Form Container */
-        .form-container {
-            width: 90%;
-            max-width: 1000px;
-        }
-
-        .form-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Form Header */
-        .form-header {
-            padding: 2rem;
-            text-align: center;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-        }
-
-        .company-logo img {
-            max-width: 180px;
-            margin-bottom: 1rem;
-        }
-
-        .form-header h1 {
-            font-size: 2rem;
-            margin: 0.5rem 0;
-        }
-
-        .form-subtitle {
-            opacity: 0.9;
-            font-size: 0.9rem;
-        }
-
-        /* Progress Steps */
-        .progress-container {
-            padding: 1.5rem 2rem;
-            background: var(--section-bg);
-        }
-
-        .progress-bar {
-            height: 6px;
-            background: var(--border);
-            border-radius: 3px;
-            margin-bottom: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .progress-fill {
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
-            border-radius: 3px;
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        .steps {
-            display: flex;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .step {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            position: relative;
-            z-index: 2;
         }
 
-        .step-number {
-            width: 40px;
-            height: 40px;
+        .policy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 50%;
-            background: var(--border);
-            color: var(--text-light);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            transition: all 0.3s ease;
-            border: 3px solid var(--border);
         }
 
-        .step.active .step-number {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
-        }
-
-        .step-label {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-light);
-            transition: color 0.3s ease;
-        }
-
-        .step.active .step-label {
-            color: var(--primary);
+        .card-title {
+            font-size: 1.3rem;
             font-weight: 600;
+            color:white;
         }
 
-        /* Form Body */
-        .form-body {
-            padding: 2rem;
-            max-height: 500px;
-            overflow-y: auto;
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
         }
 
-        .form-step {
-            display: none;
-            animation: fadeIn 0.5s ease;
+        .policy-list {
+            list-style: none;
         }
 
-        .form-step.active {
-            display: block;
+        .policy-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .policy-list li:last-child {
+            border-bottom: none;
         }
 
-        .policy-section {
-            margin-bottom: 2rem;
-            background: var(--section-bg);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: transform 0.3s ease;
+        .policy-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
         }
 
-        .policy-section:hover {
-            transform: translateY(-3px);
-        }
-
-        .section-header {
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
             display: flex;
             align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 1px solid var(--border);
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s;
         }
 
-        .section-header i {
-            font-size: 1.5rem;
-            margin-right: 1rem;
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-container {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.5s ease;
+        }
+
+        .popup-overlay.active .popup-container {
+            transform: translateY(0);
+        }
+
+        .popup-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .popup-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .popup-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .popup-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .popup-message {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .popup-button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 58, 143, 0.3);
+        }
+
+        .popup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 58, 143, 0.4);
+        }
+
+        .popup-countdown {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .countdown-number {
+            font-weight: 700;
             color: var(--primary);
         }
 
-        .section-header h2 {
-            font-size: 1.4rem;
-            margin: 0;
+        /* Footer */
+        footer {
+            background: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid var(--border);
         }
 
-        .policy-content {
-            line-height: 1.8;
+        .acknowledgment {
+            background: linear-gradient(135deg, #e8f4ff 0%, #f0f8ff 100%);
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 40px;
         }
 
-        .policy-content h3 {
+        .acknowledgment h3 {
             color: var(--primary);
-            margin-top: 1.5rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
         }
 
-        .policy-content ul {
-            padding-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .policy-content li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Step Actions */
-        .step-actions {
+        .footer-content {
             display: flex;
             justify-content: space-between;
-            margin-top: 2rem;
-        }
-
-        .btn-prev, .btn-next {
-            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .copyright {
+            color: var(--text-light);
+        }
+
+        .signature {
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            color: var(--primary);
         }
 
-        .btn-prev {
-            background: var(--text-light);
-            color: white;
-        }
-
-        .btn-prev:hover {
-            background: var(--text);
-            transform: translateY(-2px);
-        }
-
-        .btn-next {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-next:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
-        }
-
-        /* Form Submission */
-        .form-submit {
-            margin-top: 2rem;
-        }
-
-        .form-check {
-            margin-bottom: 1.5rem;
-            text-align: left;
-        }
-
-        .form-check-input {
-            margin-right: 0.5rem;
-        }
-
-        .submit-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 24px;
-            background: var(--success);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .submit-btn i {
-            margin-right: 8px;
-        }
-
-        .submit-btn:hover {
-            background: #45a049;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
-        }
-
-        /* Responsive Design */
+        /* Responsive */
         @media (max-width: 768px) {
-            .form-header {
-                padding: 1.5rem;
-            }
-            
-            .form-body {
-                padding: 1.5rem;
-            }
-            
-            .step-label {
-                font-size: 0.7rem;
-            }
-            
-            .step-actions {
+            .header-content {
                 flex-direction: column;
-                gap: 1rem;
+                text-align: center;
+                gap: 15px;
             }
             
-            .btn-prev, .btn-next {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .policy-portal {
-                padding: 1rem 0;
+            .policy-container {
+                grid-template-columns: 1fr;
             }
             
-            .form-container {
-                width: 95%;
-            }
-            
-            .form-header h1 {
-                font-size: 1.6rem;
-            }
-            
-            .section-header h2 {
-                font-size: 1.2rem;
-            }
-            
-            .section-header i {
-                font-size: 1.2rem;
-            }
-            
-            .step-number {
-                width: 32px;
-                height: 32px;
-                font-size: 0.9rem;
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
             }
         }
     </style>
 </head>
 <body>
-    <div class="policy-portal">
-      
-
-
-        <!-- Main Content -->
-        <div class="form-container">
-            <div class="form-card">
-                <!-- Form Header -->
-                <div class="form-header">
-                    <div class="company-logo">
-                        <img src="https://via.placeholder.com/180x60?text=Ocentra+Group" alt="Ocentra Group Logo">
-                    </div>
-                    <h1>Company Policy Agreement</h1>
-                    <p class="form-subtitle">Please read and accept our company policies</p>
+    <!-- Popup Notification -->
+    <div class="popup-overlay" id="policyPopup">
+        <div class="popup-container">
+            <div class="popup-header">
+                <div class="popup-icon">
+                    <i class="fas fa-file-alt"></i>
                 </div>
-
-                <!-- Progress Steps -->
-                <div class="progress-container">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progress-fill"></div>
-                    </div>
-                    <div class="steps">
-                        <div class="step active" data-step="1">
-                            <div class="step-number">1</div>
-                            <div class="step-label">Code of Conduct</div>
-                        </div>
-                        <div class="step" data-step="2">
-                            <div class="step-number">2</div>
-                            <div class="step-label">HR Policies</div>
-                        </div>
-                        <div class="step" data-step="3">
-                            <div class="step-number">3</div>
-                            <div class="step-label">IT & Security</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Form Body -->
-                <div class="form-body">
-                    <form method="POST" action="{{ route('policy.accept') }}" id="policy-form">
-                        @csrf
-
-                        <!-- Step 1: Code of Conduct -->
-                        <div class="form-step active" id="step-1">
-                            <div class="policy-section">
-                                <div class="section-header">
-                                    <i class="fas fa-handshake"></i>
-                                    <h2>Code of Conduct & Ethics</h2>
-                                </div>
-                                
-                                <div class="policy-content">
-                                    <h3>Professional Behavior</h3>
-                                    <p>All employees are expected to maintain the highest standards of professional conduct and ethical behavior in all business activities.</p>
-                                    
-                                    <h3>Workplace Respect</h3>
-                                    <ul>
-                                        <li>Treat all colleagues with respect and dignity</li>
-                                        <li>Maintain a harassment-free work environment</li>
-                                        <li>Promote diversity and inclusion</li>
-                                        <li>Resolve conflicts professionally and constructively</li>
-                                    </ul>
-
-                                    <h3>Confidentiality</h3>
-                                    <p>Protect company confidential information, including trade secrets, business strategies, and employee data. Do not disclose sensitive information without proper authorization.</p>
-
-                                    <h3>Compliance with Laws</h3>
-                                    <p>Adhere to all applicable laws, regulations, and company policies in every jurisdiction where we operate.</p>
-                                </div>
-                            </div>
-
-                            <div class="step-actions">
-                                <button type="button" class="btn-next" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
-                            </div>
-                        </div>
-
-                        <!-- Step 2: HR Policies -->
-                        <div class="form-step" id="step-2">
-                            <div class="policy-section">
-                                <div class="section-header">
-                                    <i class="fas fa-users"></i>
-                                    <h2>Human Resources Policies</h2>
-                                </div>
-
-                                <div class="policy-content">
-                                    <h3>Attendance & Punctuality</h3>
-                                    <ul>
-                                        <li>Standard working hours: 9:00 AM to 5:00 PM, Monday to Friday</li>
-                                        <li>Flexible work arrangements available upon approval</li>
-                                        <li>Prompt attendance at all meetings and appointments</li>
-                                        <li>Notify supervisor in case of unexpected absence</li>
-                                    </ul>
-
-                                    <h3>Leave Policy</h3>
-                                    <ul>
-                                        <li><strong>Annual Leave:</strong> 20 working days per year</li>
-                                        <li><strong>Sick Leave:</strong> 10 working days per year</li>
-                                        <li><strong>Maternity Leave:</strong> 12 weeks with full pay</li>
-                                        <li><strong>Paternity Leave:</strong> 2 weeks with full pay</li>
-                                        <li><strong>Emergency Leave:</strong> 5 days per year</li>
-                                    </ul>
-
-                                    <h3>Performance Management</h3>
-                                    <p>Regular performance reviews conducted quarterly with annual comprehensive evaluations. Feedback sessions focus on professional development and goal achievement.</p>
-
-                                    <h3>Professional Development</h3>
-                                    <p>Company supports continuous learning through training programs, workshops, and educational assistance for job-related courses.</p>
-                                </div>
-                            </div>
-
-                            <div class="step-actions">
-                                <button type="button" class="btn-prev" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Previous</button>
-                                <button type="button" class="btn-next" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
-                            </div>
-                        </div>
-
-                        <!-- Step 3: IT & Security Policies -->
-                        <div class="form-step" id="step-3">
-                            <div class="policy-section">
-                                <div class="section-header">
-                                    <i class="fas fa-shield-alt"></i>
-                                    <h2>IT & Security Policies</h2>
-                                </div>
-
-                                <div class="policy-content">
-                                    <h3>Password Security</h3>
-                                    <ul>
-                                        <li>Use strong passwords (minimum 12 characters with mix of letters, numbers, and symbols)</li>
-                                        <li>Change passwords every 90 days</li>
-                                        <li>Do not share passwords or write them down</li>
-                                        <li>Use multi-factor authentication where available</li>
-                                    </ul>
-
-                                    <h3>Data Protection</h3>
-                                    <ul>
-                                        <li>Classify data according to sensitivity levels</li>
-                                        <li>Encrypt sensitive data in storage and transmission</li>
-                                        <li>Follow data retention and disposal policies</li>
-                                        <li>Report any data breaches immediately</li>
-                                    </ul>
-
-                                    <h3>Acceptable Use of Technology</h3>
-                                    <ul>
-                                        <li>Company devices are for business purposes</li>
-                                        <li>No unauthorized software installation</li>
-                                        <li>Regular software updates and patches required</li>
-                                        <li>Secure remote access protocols must be followed</li>
-                                    </ul>
-
-                                    <h3>Incident Reporting</h3>
-                                    <p>Immediately report any security incidents, lost devices, or suspicious activities to the IT Security Department.</p>
-                                </div>
-                            </div>
-
-                            <!-- Form Submission -->
-                            <div class="form-submit">
-                                <div class="form-group">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="declaration" required>
-                                        <label class="form-check-label" for="declaration">
-                                            I have read, understood, and agree to comply with all company policies outlined above
-                                        </label>
-                                    </div>  
-                                </div>
-
-                                <div class="step-actions">
-                                    <button type="button" class="btn-prev" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Previous</button>
-                                    <button type="submit" class="submit-btn">
-                                        <i class="fas fa-check-circle"></i> I Accept
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+                <h2 class="popup-title">Policy Update Notification</h2>
+                <p class="popup-subtitle">Please review the updated policies</p>
+            </div>
+            <div class="popup-body">
+                <p class="popup-message">
+                    All employees are required to read and acknowledge the updated 
+                    <strong>Office Rules & Code of Conduct (2025 Edition)</strong>. 
+                    These policies are effective immediately.
+                </p>
+                <button class="popup-button" id="closePopup">
+                    I Understand
+                </button>
+                <div class="popup-countdown">
+                    This message will auto-close in <span class="countdown-number" id="countdown">60</span> seconds
                 </div>
             </div>
         </div>
     </div>
 
+   
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="policy-container">
+            <!-- Office Timings -->
+            <div class="policy-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h2 class="card-title">Office Timings</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="policy-list">
+                        <li>Official working hours: 10:00 AM to 06:00 PM</li>
+                        <li>Lunch Break: 01:00 PM to 02:00 PM (strictly observed)</li>
+                        <li>Relaxation Time: 15 minutes in morning and evening</li>
+                        <li>Arrival after 10:15 AM = Half-day</li>
+                        <li>More than 15 minutes late = Warning + Half-day salary deduction</li>
+                        <li>3 late arrivals in a month = Disciplinary action</li>
+                        <li>Early leave without permission = Salary deduction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lunch & Meals Policy -->
+            <div class="policy-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h2 class="card-title">Lunch & Meals</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="policy-list">
+                        <li>Lunch Timing: 01:00 PM – 02:00 PM only</li>
+                        <li>No meals allowed outside designated time</li>
+                        <li>Tea service at 03:00 PM only</li>
+                        <li>Lunch orders by 12:15 PM - no exceptions</li>
+                        <li>No food at workstations</li>
+                        <li>Maintain pantry cleanliness</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Dress Code -->
+            <div class="policy-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h2 class="card-title">Dress Code</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="policy-list">
+                        <li>Jeans/trousers with dress shirt or plain T-shirt</li>
+                        <li>Joggers or formal shoes allowed</li>
+                        <li>Open shoes only during Namaz breaks</li>
+                        <li>Violations = Warning letter</li>
+                        <li>Female staff: Professional, modest attire</li>
+                        <li>Fridays: Smart casual (no sandals/shorts/sleeveless)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leave Policy -->
+            <div class="policy-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h2 class="card-title">Leave Policy</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="policy-list">
+                        <li>Maximum 2 leaves per month</li>
+                        <li>More than 2 leaves = Warning + Salary deduction</li>
+                        <li>Leave adjoining weekends/holidays = Continuous leave</li>
+                        <li>Portal approval required in advance</li>
+                        <li>Probation (3 months): No leave allowed</li>
+                        <li>Emergency leave counts in monthly limit</li>
+                        <li>Uninformed absence = Salary deduction + Warning</li>
+                        <li>3 consecutive unapproved days = Voluntary resignation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Discipline & Behavior -->
+            <div class="policy-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h2 class="card-title">Discipline & Behavior</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="policy-list">
+                        <li>Wear Employee ID card visibly at all times</li>
+                        <li>Maintain professional behavior and positive attitude</li>
+                        <li>Respect colleagues and management</li>
+                        <li>Inform receptionist of meetings in advance</li>
+                        <li>Avoid loud conversations and unnecessary mobile use</li>
+                        <li>Minimal personal calls and social media use</li>
+                        <li>Maintain desk cleanliness</li>
+                        <li>No smoking on premises</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Performance & Evaluation -->
+            <div class="policy-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h2 class="card-title">Performance & Evaluation</h2>
+                </div>
+                <div class="card-content">
+                    <ul class="policy-list">
+                        <li>Complete daily tasks and monthly targets</li>
+                        <li>Evaluation criteria:
+                            <ul class="policy-list">
+                                <li>Dressing & Discipline</li>
+                                <li>Behavior & Attitude</li>
+                                <li>Target Achievement</li>
+                                <li>Knowledge & Skill</li>
+                                <li>Teamwork</li>
+                            </ul>
+                        </li>
+                        <li>Ranking on company portal</li>
+                        <li>Top performer = Bonus/Reward</li>
+                        <li>Last for 3 consecutive months = Immediate termination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acknowledgment Section -->
+        <div class="acknowledgment" style="text-align: center;">
+            <h3 style="color: var(--primary); margin-bottom: 10px; font-size: 1.3rem;">✅ Acknowledgment</h3>
+            <p>All employees must sign the acknowledgment form confirming they have read, understood, and agreed to follow the above rules.</p>
+            <p style="margin-bottom: 15px;">Non-compliance will result in disciplinary action as per company policy.</p>
+            
+            <div id="complianceIndicator" class="mt-4 p-4 rounded-lg text-sm border inline-block text-left" style="background:#fff; border: 1px solid #e0e0e0; min-width:300px; display:none; padding:15px; border-radius:8px; margin: 15px auto;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                    <span style="font-weight:600; color:#555;">Dwell Time:</span>
+                    <span id="dwellTimerText" class="text-blue-600" style="font-weight:700; color:#1d4ed8;">0s</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-weight:600; color:#555;">Scroll Depth:</span>
+                    <span id="scrollDepthText" class="text-orange-600" style="font-weight:700; color:#c2410c;">0%</span>
+                </div>
+            </div>
+
+            <!-- Acknowledgment Form -->
+            <form id="acknowledgmentForm" action="{{ route('policy.acknowledge') }}" method="POST" style="margin-top: 15px;">
+                @csrf
+                <button type="submit" id="acknowledgeBtn" class="popup-button" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); font-size:1.1rem; border-radius:50px; padding:15px 40px; border:none; color:white; font-weight:600; cursor:pointer;">
+                    Acknowledge & Confirm Policies
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
-        
+        document.addEventListener('DOMContentLoaded', function() {
+            const popup = document.getElementById('policyPopup');
+            const closeButton = document.getElementById('closePopup');
+            const countdownElement = document.getElementById('countdown');
+            
+            // Show popup after page loads
+            setTimeout(() => {
+                popup.classList.add('active');
+                startCountdown();
+            }, 1000);
+            
+            let countdown = 60;
+            let countdownInterval;
+            
+            function startCountdown() {
+                countdownInterval = setInterval(() => {
+                    countdown--;
+                    countdownElement.textContent = countdown;
+                    
+                    if (countdown <= 0) {
+                        closePopup();
+                    }
+                }, 1000);
+            }
+            
+            function closePopup() {
+                clearInterval(countdownInterval);
+                popup.classList.remove('active');
+                setTimeout(() => {
+                    popup.style.display = 'none';
+                }, 500);
+            }
+            
+            closeButton.addEventListener('click', closePopup);
 
-        // Multi-step form functionality
-        let currentStep = 1;
-        const totalSteps = 3;
+            // --- Compliance & Variance Semantic Reading Tracking Engine ---
+            const startTime = Date.now();
+            let maxScrollPct = 0;
+            const targetDwellSeconds = 15; // 15 seconds threshold
+            const targetScrollPercentage = 85; // 85% scroll threshold
 
-        function showStep(step) {
-            // Hide all steps
-            document.querySelectorAll('.form-step').forEach(el => {
-                el.classList.remove('active');
-            });
-            
-            // Show current step
-            document.getElementById(`step-${step}`).classList.add('active');
-            
-            // Update progress bar
-            const progressFill = document.getElementById('progress-fill');
-            progressFill.style.width = `${((step - 1) / (totalSteps - 1)) * 100}%`;
-            
-            // Update step indicators
-            document.querySelectorAll('.step').forEach((el, index) => {
-                if (index + 1 <= step) {
-                    el.classList.add('active');
-                } else {
-                    el.classList.remove('active');
+            // Show indicator
+            const complianceIndicator = document.getElementById('complianceIndicator');
+            if (complianceIndicator) {
+                complianceIndicator.style.display = 'inline-block';
+            }
+
+            // Track scroll depth
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const pct = scrollHeight > 0 ? Math.round((scrollTop / scrollHeight) * 100) : 0;
+                if (pct > maxScrollPct) {
+                    maxScrollPct = Math.min(100, pct);
+                }
+                const scrollText = document.getElementById('scrollDepthText');
+                if (scrollText) {
+                    scrollText.textContent = maxScrollPct + '%';
+                    if (maxScrollPct >= targetScrollPercentage) {
+                        scrollText.style.color = '#15803d'; // green
+                    }
                 }
             });
-            
-            currentStep = step;
-        }
 
-        function nextStep(step) {
-            showStep(step);
-        }
+            // Track Dwell Timer
+            const dwellInterval = setInterval(function() {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const timerText = document.getElementById('dwellTimerText');
+                if (timerText) {
+                    timerText.textContent = elapsed + 's';
+                    if (elapsed >= targetDwellSeconds) {
+                        timerText.style.color = '#15803d'; // green
+                    }
+                }
+            }, 1000);
 
-        function prevStep(step) {
-            showStep(step);
-        }
+            // Acknowledgment Form Interception & Posting Compliance Log
+            const ackForm = document.getElementById('acknowledgmentForm');
+            if (ackForm) {
+                ackForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+                    const scrollPct = maxScrollPct;
+                    
+                    // Assessment: Compliant if user spent >= 15 seconds AND scrolled >= 85%
+                    const isCompliant = (timeSpent >= targetDwellSeconds) && (scrollPct >= targetScrollPercentage);
+                    const status = isCompliant ? 'compliant' : 'variance';
+                    
+                    let varianceReason = null;
+                    if (!isCompliant) {
+                        const reasons = [];
+                        if (timeSpent < targetDwellSeconds) {
+                            reasons.push(`Instant acknowledgment/insufficient dwell time (${timeSpent}s spent, required ${targetDwellSeconds}s)`);
+                        }
+                        if (scrollPct < targetScrollPercentage) {
+                            reasons.push(`Skipped reading content / insufficient scroll progress (${scrollPct}% scrolled, required ${targetScrollPercentage}%)`);
+                        }
+                        varianceReason = reasons.join(', ');
+                    }
 
-        // Initialize first step
-        document.addEventListener('DOMContentLoaded', function() {
-            showStep(1);
-        });
+                    // Disable button
+                    const btn = document.getElementById('acknowledgeBtn');
+                    if (btn) btn.disabled = true;
 
-        // Form submission validation
-        document.getElementById('policy-form').addEventListener('submit', function(e) {
-            const declaration = document.getElementById('declaration');
-            if (!declaration.checked) {
-                e.preventDefault();
-                alert('Please accept the company policies by checking the declaration box.');
-                declaration.focus();
+                    // Send AJAX fetch request
+                    fetch(ackForm.action, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                        },
+                        body: JSON.stringify({
+                            policy_name: 'Office Policy Rules & Conduct',
+                            time_spent_seconds: timeSpent,
+                            scrolled_percentage: scrollPct,
+                            status: status,
+                            variance_reason: varianceReason
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        clearInterval(dwellInterval);
+                        if (data.status === 'success') {
+                            if (status === 'variance') {
+                                alert('⚠️ Policy Acknowledged. Note: A Compliance Variance has been logged because policy documents were not fully read/scrolled before acknowledgment.');
+                            } else {
+                                alert('✅ Compliance policy successfully acknowledged as compliant. Thank you.');
+                            }
+                            window.location.href = "{{ route('home') }}";
+                        } else {
+                            alert('Error logging compliance confirmation: ' + (data.message || 'Unknown error'));
+                            if (btn) btn.disabled = false;
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Compliance log failed:', err);
+                        alert('System error recorded. Please contact workspace administrator.');
+                        if (btn) btn.disabled = false;
+                    });
+                });
             }
         });
     </script>
 </body>
 </html>
+@endsection

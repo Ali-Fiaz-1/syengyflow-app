@@ -13,6 +13,22 @@ use App\Mail\InvoiceStatusNotification;
 
 class InvoiceController extends Controller
 {
+    public function __construct()
+{
+    $this->middleware('permission:invoice-list')->only(['index', 'show']);
+    $this->middleware('permission:invoice-create')->only(['create', 'store']);
+    $this->middleware('permission:invoice-edit')->only(['edit', 'update']);
+    $this->middleware('permission:invoice-delete')->only(['destroy']);
+    $this->middleware('permission:invoice-approve')->only(['approve']);
+    $this->middleware('permission:invoice-reject')->only(['reject']);
+    $this->middleware('permission:invoice-download')->only(['downloadPDF']);
+       $this->middleware('permission:invoice-oes')->only(['oes']);
+    $this->middleware('permission:invoice-ott')->only(['ott']);
+    $this->middleware('permission:invoice-at')->only(['at']);
+    $this->middleware('permission:invoice-ot')->only(['ot']);
+    $this->middleware('permission:invoice-otr')->only(['otr']);
+}
+
     // List all invoices (approved only)
    public function index()
 {
@@ -109,11 +125,11 @@ public function projectInvoices($projectName)
 public function departments()
 {
     $divisionNames = [
-        'OES' => 'Ocentra Engineering Service',
-        'OG'  => 'Ocentra Group',
-        'AT'  => 'Abdullah Traders',
-        'OT'  => 'Ocentra Technologies',
-        'OTR' => 'Ocentra Training',
+        'OES' => 'Oya Engineering Service ',
+        'OTT'  => 'Oya Travel and Tourism',
+        'AT'  => 'Abdullah Traders ',
+        'OT'  => 'Oya Technologies ',
+        'OTR' => 'Oya Training ',
     ];
 
     $stats = [];
@@ -172,11 +188,11 @@ public function projectsByDepartment($dept)
         $verifiedEmployee = Employee::with('teamLead')->findOrFail($vid);
 
         $divisionNames = [
-            'OES'=>'Ocentra Engineering Service',
-            'OG'=>'Ocentra Group',
-            'AT'=>'Abdullah Traders',
-            'OT'=>'Ocentra Technologies',
-            'OTR'=>'Ocentra Training',
+            'OES' => 'Oya Engineering Service ',
+        'OTT'  => 'Oya Travel and Tourism',
+        'AT'  => 'Abdullah Traders ',
+        'OT'  => 'Oya Technologies ',
+        'OTR' => 'Oya Training ',
         ];
 
         return view('invoices.create', compact('employees','verifiedEmployee','dept','divisionNames'));
@@ -251,10 +267,10 @@ public function store(Request $request)
         \Log::info('Pending Invoice Created Successfully:', $pending->toArray());
 
         // Notify admin for approval
-        Mail::to("ahmadalikamboh0325@gmail.com")
+        Mail::to("itsalifiaz@gmail.com")
             ->send(new InvoiceApprovalRequest($pending));
 
-        return redirect()->route('invoices.index')
+        return redirect()->route('home')
             ->with('success', 'Invoice submitted for approval. Admin will review it.');
 
     } catch (\Exception $e) {
@@ -265,6 +281,126 @@ public function store(Request $request)
                     ->withInput();
     }
 }
+
+// =============================
+// Department-wise Invoice Pages
+// =============================
+
+public function oes()
+{
+    $department = 'OES';
+    $name = 'Oya Engineering Service';
+
+    $approved = Invoice::where('division_code', $department)->get();
+    $pending  = PendingInvoice::where('division_code', $department)->get();
+
+    return view('invoices.oes', compact(
+        'department',
+        'name',
+        'approved',
+        'pending'
+    ))->with([
+        'totalInvoices'  => $approved->count() + $pending->count(),
+        'approvedInvoices' => $approved->count(),
+        'pendingInvoices'  => $pending->count(),
+        'totalAmount'    => $approved->sum('amount') + $pending->sum('amount'),
+    ]);
+}
+
+public function ott()
+{
+    $department = 'OTT';
+    $name = 'Oya Travel and Tourism';
+
+    $approved = Invoice::where('division_code', $department)->get();
+    $pending  = PendingInvoice::where('division_code', $department)->get();
+
+    return view('invoices.ott', compact(
+        'department',
+        'name',
+        'approved',
+        'pending'
+    ))->with([
+        'totalInvoices'  => $approved->count() + $pending->count(),
+        'approvedInvoices' => $approved->count(),
+        'pendingInvoices'  => $pending->count(),
+        'totalAmount'    => $approved->sum('amount') + $pending->sum('amount'),
+    ]);
+}
+
+public function at()
+{
+    $department = 'AT';
+    $name = 'Abdullah Traders';
+
+    $approved = Invoice::where('division_code', $department)->get();
+    $pending  = PendingInvoice::where('division_code', $department)->get();
+
+    return view('invoices.at', compact(
+        'department',
+        'name',
+        'approved',
+        'pending'
+    ))->with([
+        'totalInvoices'  => $approved->count() + $pending->count(),
+        'approvedInvoices' => $approved->count(),
+        'pendingInvoices'  => $pending->count(),
+        'totalAmount'    => $approved->sum('amount') + $pending->sum('amount'),
+    ]);
+}
+
+public function ot()
+{
+    $department = 'OT';
+    $name = 'Oya Technologies';
+
+    $approved = Invoice::where('division_code', $department)->get();
+    $pending  = PendingInvoice::where('division_code', $department)->get();
+
+    return view('invoices.ot', compact(
+        'department',
+        'name',
+        'approved',
+        'pending'
+    ))->with([
+        'totalInvoices'  => $approved->count() + $pending->count(),
+        'approvedInvoices' => $approved->count(),
+        'pendingInvoices'  => $pending->count(),
+        'totalAmount'    => $approved->sum('amount') + $pending->sum('amount'),
+    ]);
+}
+
+public function otr()
+{
+    $department = 'OTR';
+    $name = 'Oya Training';
+
+    $approved = Invoice::where('division_code', $department)->get();
+    $pending  = PendingInvoice::where('division_code', $department)->get();
+
+    return view('invoices.otr', compact(
+        'department',
+        'name',
+        'approved',
+        'pending'
+    ))->with([
+        'totalInvoices'  => $approved->count() + $pending->count(),
+        'approvedInvoices' => $approved->count(),
+        'pendingInvoices'  => $pending->count(),
+        'totalAmount'    => $approved->sum('amount') + $pending->sum('amount'),
+    ]);
+}
+public function teamLeadProjects($department)
+{
+    $projects = Invoice::where('division_code', $department)
+        ->select('project_name')
+        ->distinct()
+        ->orderBy('project_name', 'asc')
+        ->get();
+
+    return view('invoices.teamlead-projects', compact('projects', 'department'));
+}
+
     // Approve pending invoice
     public function approve($id)
     {
@@ -307,23 +443,31 @@ public function store(Request $request)
     }
 
     // Reject pending invoice
-    public function reject(Request $request, $id)
-    {
-        $request->validate([
-            'reason' => 'required|string|max:500'
-        ]);
+  // In InvoiceController.php
 
-        $pending = PendingInvoice::findOrFail($id);
+public function reject(Request $request, $id)
+{
+    $request->validate([
+        'reason' => 'required|string|max:500'
+    ]);
 
-        // Delete pending invoice
-        $pending->delete();
+    $pending = PendingInvoice::findOrFail($id);
 
-        // Notify employee
-        Mail::to($pending->employee_email)
-            ->send(new InvoiceStatusNotification($pending, 'rejected', $request->reason));
+    // **********************************
+    // 🛑 CHANGE: DO NOT DELETE, UPDATE STATUS
+    // **********************************
+    // Assuming PendingInvoice has a 'status' and 'rejection_reason' column
+    $pending->update([
+        'status' => 'rejected',
+        'rejection_reason' => $request->reason, // You might need this column
+    ]);
 
-        return redirect()->route('invoices.index')->with('success', 'Invoice rejected.');
-    }
+    // Notify employee
+    Mail::to($pending->employee_email)
+        ->send(new InvoiceStatusNotification($pending, 'rejected', $request->reason));
+
+    return redirect()->route('invoices.index')->with('success', 'Invoice rejected.');
+}
 
   public function getInvoicesByProject($projectName)
 {
@@ -381,33 +525,25 @@ public function store(Request $request)
         return view('invoices.show', compact('invoice'));
     }
 
-    // Edit invoice
-    public function edit(Invoice $invoice)
-    {
-        $employees = Employee::all();
-        return view('invoices.edit', compact('invoice','employees'));
-    }
+ public function edit(Invoice $invoice)
+{
+    $employees = Employee::all(); // import App\Models\Employee;
+    return view('invoices.edit', compact('invoice', 'employees'));
+}
 
-    // Update invoice
+
     public function update(Request $request, Invoice $invoice)
-    {
-        $validated = $request->validate([
-            'employee_id' => 'required|exists:employees,id',
-            'amount'      => 'required|numeric|min:1',
-            'mode_of_payment'=> 'required|string',
-        ]);
+{
+    $invoice->update($request->all());
 
-        $invoice->update($validated);
-
-        return redirect()->route('invoices.index')->with('success', 'Invoice updated successfully.');
-    }
-
-    // Delete invoice
-    public function destroy(Invoice $invoice)
-    {
-        $invoice->delete();
-        return redirect()->route('invoices.index')->with('success', 'Invoice deleted successfully.');}
-
+    return redirect()->route('invoices.index')
+        ->with('success', 'Invoice updated successfully.');
+}
+public function destroy(Invoice $invoice)
+{
+    $invoice->delete();
+    return redirect()->route('invoices.index')->with('success', 'Invoice deleted successfully.');
+}
 
 
 
@@ -461,35 +597,62 @@ public function rejectViaEmail($id)
 // Employee invoice history: unique project names
 public function myHistory()
 {
-    $user = auth()->user();
-    $employee = Employee::findOrFail($user->id);
+    // Step 1: Get verified employee ID from session
+    $employeeId = session('verified_employee_id');
 
-    // Get unique project names for this employee
+    if (!$employeeId) {
+        return redirect()->route('verify.form')->with('error', 'Please verify first.');
+    }
+
+    // Step 2: Fetch employee record
+    $employee = Employee::find($employeeId);
+
+    if (!$employee) {
+        return back()->with('error', 'Employee record not found.');
+    }
+
+    // Step 3: Get unique project names for this employee
     $projects = Invoice::where('employee_id', $employee->id)
         ->select('project_name')
         ->distinct()
         ->orderBy('project_name', 'asc')
         ->get();
 
-    return view('invoices.my-history', compact('employee','projects'));
+    // Step 4: Return the view
+    return view('invoices.my-history', compact('employee', 'projects'));
 }
 
 // Show all invoices of selected project for this employee
 public function myProjectInvoices($projectName)
 {
-    $user = auth()->user();
-    $employee = Employee::findOrFail($user->id);
+    // Step 1: Get verified employee ID from session
+    $employeeId = session('verified_employee_id');
 
+    if (!$employeeId) {
+        return redirect()->route('verify.form')->with('error', 'Please verify first.');
+    }
+
+    // Step 2: Fetch employee record
+    $employee = Employee::find($employeeId);
+
+    if (!$employee) {
+        return back()->with('error', 'Employee record not found.');
+    }
+
+    // Step 3: Decode project name (in case of URL encoding)
     $projectName = urldecode($projectName);
 
+    // Step 4: Fetch invoices for this employee and project
     $invoices = Invoice::where('employee_id', $employee->id)
         ->where('project_name', $projectName)
         ->orderBy('date', 'desc')
         ->get();
 
+    // Step 5: Calculate total amount
     $totalAmount = $invoices->sum('amount');
 
-    return view('invoices.my-project-invoices', compact('employee','invoices','projectName','totalAmount'));
+    // Step 6: Return view
+    return view('invoices.my-project-invoices', compact('employee', 'invoices', 'projectName', 'totalAmount'));
 }
 
 

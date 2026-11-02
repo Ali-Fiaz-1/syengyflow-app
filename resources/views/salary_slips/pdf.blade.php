@@ -30,9 +30,9 @@
 </head>
 <body>
     <div class="company-header">
-        <h2>Ocentra Engineering Services</h2>
+        <h2>syergyflow Engineering Services</h2>
         <h3>Salary Slip</h3>
-        <h4>OCENTRA</h4>
+        <h4>syergyflow</h4>
     </div>
 
     <div class="section">

@@ -55,9 +55,9 @@
         <div class="col-md-10">
             <div class="card salary-slip-card" id="salarySlipContent">
                 <div class="card-header company-header text-center">
-                    <h3>Ocentra Engineering Services</h3>
+                    <h3>syergyflow Engineering Services</h3>
                     <h4>Salary Slip</h4>
-                    <h5>OCENTRA</h5>
+                    <h5>syergyflow</h5>
                 </div>
 
                 <div class="card-body">

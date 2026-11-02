@@ -1,0 +1,47 @@
+# The project root is the web root on this host, so keep secrets and source private.
+# Block hidden files such as .env and .git even if mod_rewrite is off.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+    # Hidden files and folders (.env, .git, ...), except .well-known
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    # Source code, config, dependencies and private storage
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor|node_modules|face_recognition_service|fyp_demo_videos)(/|$) - [F,L]
+    # Project files and debug output in the root
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js|error_log|hot)$ - [F,L]
+    RewriteRule ^(?!robots\.txt$)[^/]+\.(log|txt|py|sql|md)$ - [F,L]
+    RewriteRule ^(?!index\.php$)[^/]+\.php$ - [F,L]
+# Allow access to storage files
+RewriteCond %{REQUEST_URI} ^/storage/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^storage/(.*)$ storage/app/public/$1 [L]
+# Everything else in storage (logs, sessions, keys) stays private
+RewriteRule ^storage/(?!app/public/) - [F,L]
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

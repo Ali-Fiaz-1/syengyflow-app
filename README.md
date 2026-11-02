@@ -1,61 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SynergyFlow
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+HR, payroll and finance portal: employees and departments (OES, OTT, AT, OT, OTR), attendance with
+face recognition, leave, salary slips, expenses with OCR, purchase orders, invoices, salesman tasks,
+targets, evaluations and performance, roles and permissions (Spatie), plus an AI assistant.
+Laravel 12, Blade, Bootstrap/Tailwind, MySQL.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2+ with `pdo_mysql`, `gd`, `zip`, `mbstring`, `openssl`, `fileinfo`
+  (in XAMPP, enable `extension=gd` and `extension=zip` in `php.ini`)
+- Composer, Node.js 20+
+- MySQL / MariaDB (XAMPP works)
+- Optional: Python 3.11+ for the face recognition service
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Run locally
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+composer install
+copy .env.example .env          # macOS/Linux: cp .env.example .env
+php artisan key:generate
+```
 
-## Learning Laravel
+Create a MySQL database (default name `synergyflow`, set in `.env`), then:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm ci
+npm run build
+php artisan serve
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Open http://127.0.0.1:8000.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Face recognition service (optional)
 
-## Laravel Sponsors
+```bash
+cd face_recognition_service
+python -m venv venv
+venv\Scripts\pip install -r requirements.txt
+venv\Scripts\python app.py      # http://127.0.0.1:8001
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Without the `face_recognition` library (it needs `dlib`), the service starts in demo mode.
 
-### Premium Partners
+### AI features (optional)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Set `GEMINI_API_KEY` or `OPENAI_API_KEY` in `.env` for the form parser and chatbot.
 
-## Contributing
+## Tests
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php vendor/bin/phpunit
+```
 
-## Code of Conduct
+## Hosting note
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+On the live host the project root is the web root (`index.php` and `.htaccess` sit in the root).
+The root `.htaccess` blocks `.env`, `.git`, source folders, `storage/` (except public files) and the
+debug files, so they can't be downloaded. Keep those rules if you change hosting.
 
-## Security Vulnerabilities
+## Fixes made in Nov 2026
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Guest access:** many routes (employee lists, expenses, purchase orders, invoices, salesman tasks,
+  users, leave dashboard) had no login check. `app/Http/Middleware/RequireLogin.php` now sends guests to
+  the login page everywhere except the login pages and the approve/reject links sent by email.
+- **`.env` exposure:** the root `.htaccess` now blocks hidden files and private folders (see above).
+- **Products:** the Products pages were missing (controller and permissions existed, views did not). Added
+  list, create, edit and detail pages.
+- **Employees page:** "Add New Employee" linked to a route that did not exist, which crashed the page.
+- **Verify page:** OTR employees could never verify (the form check allowed `OTC` instead of `OTR`), and the
+  redirect after verifying could point to an outside site. Both fixed.
+- **Styling:** a leftover Vite `hot` file made every page load CSS/JS from a dev server that wasn't running.
+  Removed; production assets are built with `npm run build`.
+- Root `index.php` looked for the maintenance file in the wrong folder.
+- Tests: fixed `APP_URL` for the test run and added tests that guests can't open private pages.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+One-off debug scripts in the root (`create_*.php`, `update_passwords.php`, `query_*.php`, output `.txt` files)
+are kept locally but git-ignored, since they can contain employee data.

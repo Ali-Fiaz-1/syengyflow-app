@@ -8,7 +8,8 @@ class SalesmanTask extends Model {
     use HasFactory;
 
     protected $fillable = [
-        'title', 'description', 'team_lead_id', 'tasks', 'assigned_to', 'start_date', 'end_date', 'status'
+        'title', 'description',     'department',
+'team_lead_id', 'tasks', 'assigned_to', 'start_date', 'end_date', 'status'
     ];
 
     protected $casts = [

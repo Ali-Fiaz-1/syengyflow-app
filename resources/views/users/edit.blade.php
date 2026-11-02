@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit User - {{ $users->name }} | Ocentra Group</title>
+    <title>Edit User - {{ $user->name }} | syergyflow </title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -226,106 +226,133 @@
     </style>
 </head>
 <body>
-    <div class="dashboard-container">
-        <!-- Back Button -->
-        <a href="{{ route('users.index') }}" class="back-btn">
-            <i class="fas fa-arrow-left"></i>
-            Back to Users
-        </a>
+   <div class="dashboard-container">
+    <!-- Back Button -->
+    <a href="{{ route('users.index') }}" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Users
+    </a>
 
-        <!-- Main Form -->
-        <div class="form-card">
-            <div class="form-header">
-                <h1 class="form-title">
-                    <i class="fas fa-user-edit"></i>
-                    Edit User
-                </h1>
+    <!-- Main Form -->
+    <div class="form-card">
+        <div class="form-header">
+            <h1 class="form-title">
+                <i class="fas fa-user-edit"></i>
+                Edit User
+            </h1>
+        </div>
+
+        <div class="form-body">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                </div>
+                <div class="user-info">
+                    <h3>{{ $user->name }}</h3>
+                    <p>User ID: #{{ $user->id }}</p>
+                </div>
             </div>
 
-            <div class="form-body">
-                <!-- User Profile -->
-                <div class="user-profile">
-                    <div class="user-avatar">
-                        {{ strtoupper(substr($users->name, 0, 1)) }}
+            <form action="{{ route('users.update', $user->id) }}" method="POST">
+                @csrf
+                @method('PUT')
+
+                <!-- Basic Info Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Basic Information</h2>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input class="form-input" type="text" name="name" value="{{ $user->name }}" required>
                     </div>
-                    <div class="user-info">
-                        <h3>{{ $users->name }}</h3>
-                        <p>User ID: #{{ $users->id }}</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input class="form-input" type="email" name="email" value="{{ $user->email }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input class="form-input" type="tel" name="phone" value="{{ $user->phone }}">
                     </div>
                 </div>
 
-                <form action="{{ route('users.update', $users->id) }}" method="POST">
-                    @csrf
-                    @method('PUT')
-                    
-                    <!-- Name Field -->
-                    <div class="form-group">
-                        <label class="form-label">Full Name</label>
-                        <input 
-                            class="form-input" 
-                            type="text" 
-                            name="name" 
-                            value="{{ $users->name }}" 
-                            placeholder="Enter full name"
-                            required
-                        >
-                    </div>
+                <!-- 🆕 Employee Details Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Employee Details</h2>
 
-                    <!-- Email Field -->
-                    <div class="form-group">
-                        <label class="form-label">Email Address</label>
-                        <input 
-                            class="form-input" 
-                            type="email" 
-                            name="email" 
-                            value="{{ $users->email }}" 
-                            placeholder="Enter email address"
-                            required
-                        >
-                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="form-group">
+                            <label class="form-label">Employee ID</label>
+                            <input class="form-input" type="text" name="employee_id" value="{{ $user->employee_id }}">
+                        </div>
 
-                    <!-- Phone Field -->
                     <div class="form-group">
-                        <label class="form-label">Phone Number</label>
-                        <input 
-                            class="form-input" 
-                            type="tel" 
-                            name="phone" 
-                            value="{{ $users->phone }}" 
-                            placeholder="Enter phone number"
-                        >
-                    </div>
+    <label class="form-label">Division</label>
+    <select class="form-select" name="division" required>
+        <option value="">-- Select Division --</option>
+        <option value="OT" {{ $user->division == 'OT' ? 'selected' : '' }}>OT</option>
+        <option value="OTT" {{ $user->division == 'OTT' ? 'selected' : '' }}>OTT</option>
+        <option value="OTC" {{ $user->division == 'OTC' ? 'selected' : '' }}>OTC</option>
+        <option value="AT" {{ $user->division == 'AT' ? 'selected' : '' }}>AT</option>
+        <option value="OES" {{ $user->division == 'OES' ? 'selected' : '' }}>OES</option>
+        <option value="OG" {{ $user->division == 'OG' ? 'selected' : '' }}>OG</option>
+    </select>
+</div>
 
-                    <!-- Roles Selection -->
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <input class="form-input" type="text" name="department" value="{{ $user->department }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Designation</label>
+                            <input class="form-input" type="text" name="designation" value="{{ $user->designation }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Basic Salary</label>
+                            <input class="form-input" type="number" name="basic_salary" value="{{ $user->basic_salary }}" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mobile Allowance</label>
+                            <input class="form-input" type="number" name="mobile_allowance" value="{{ $user->mobile_allowance }}" step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roles Section -->
+                <div class="form-section">
+                    <h2 class="section-title">User Roles</h2>
+
                     <div class="form-group">
-                        <label class="form-label">User Roles</label>
                         <select class="form-select" name="roles[]" multiple>
                             @foreach($roles as $role)
-                                <option value="{{ $role->name }}" {{ $users->hasRole($role->name) ? 'selected' : '' }}>
-                                    {{ $role->name }}
+                                <option value="{{ $role->name }}" {{ $user->hasRole($role->name) ? 'selected' : '' }}>
+                                    {{ ucfirst($role->name) }}
                                 </option>
                             @endforeach
                         </select>
-                        <div class="current-roles">
-                            <small class="text-gray-500">Hold Ctrl/Cmd to select multiple roles</small>
-                        </div>
+                        <small class="text-gray-500">Hold Ctrl (Windows) or Cmd (Mac) to select multiple roles</small>
                     </div>
+                </div>
 
-                    <!-- Form Actions -->
-                    <div class="form-actions">
-                        <a href="{{ route('users.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-times"></i>
-                            Cancel
-                        </a>
-                        <button class="btn btn-primary" type="submit">
-                            <i class="fas fa-save"></i>
-                            Update User
-                        </button>
-                    </div>
-                </form>
-            </div>
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a href="{{ route('users.index') }}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-save"></i> Update User
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
+</div>
+
 
     <script>
         // Add form validation

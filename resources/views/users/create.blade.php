@@ -1,11 +1,17 @@
+
+
+
+
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create User - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>@yield('title', 'synergyflow Dashboard')</title>
+
+    {{-- Tailwind CSS CDN --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             background: #f8fafc;
@@ -179,126 +185,222 @@
         }
     </style>
 </head>
-<body>
-    <div class="form-container">
-        <a href="{{ route('users.index') }}" class="back-btn">
-            <i class="fas fa-arrow-left"></i>
-            Back to Users
-        </a>
 
-        <div class="form-card">
-            <div class="form-header">
-                <h1 class="form-title">
-                    <i class="fas fa-user-plus"></i>
-                    Create New User
-                </h1>
-            </div>
+@extends('dashboard-sidebar')
 
-            <div class="form-body">
-                <form action="{{ route('users.store') }}" method="POST">
-                    @csrf
-                    
-                    <!-- Name Field -->
+@section('title', 'Purchase Orders by Department')
+
+@section('content')
+
+ <div class="form-container">
+    <a href="{{ route('users.index') }}" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Users
+    </a>
+
+    <div class="form-card">
+        <div class="form-header">
+            <h1 class="form-title">
+                <i class="fas fa-user-plus"></i>
+                Create New User
+            </h1>
+        </div>
+
+        <div class="form-body">
+            <form action="{{ route('users.store') }}" method="POST">
+                @csrf
+                
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input 
+                        class="form-input" 
+                        type="text" 
+                        name="name" 
+                        value="{{ old('name') }}" 
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input 
+                        class="form-input" 
+                        type="email" 
+                        name="email" 
+                        value="{{ old('email') }}" 
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input 
+                        class="form-input" 
+                        type="password" 
+                        name="password" 
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input 
+                        class="form-input" 
+                        type="password" 
+                        name="password_confirmation" 
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        required
+                    >
+                    <div class="password-match" id="passwordMatch"></div>
+                </div>
+
+                <!-- Phone Field -->
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input 
+                        class="form-input" 
+                        type="tel" 
+                        name="phone" 
+                        value="{{ old('phone') }}" 
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+                <!-- 🧩 NEW EMPLOYEE INFORMATION FIELDS -->
+                <hr class="my-6 border-gray-300">
+                <h2 class="text-lg font-semibold mb-3 text-gray-800">
+                    <i class="fas fa-id-card"></i> Employee Information
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Employee ID -->
                     <div class="form-group">
-                        <label class="form-label">Full Name</label>
+                        <label class="form-label">Employee ID</label>
                         <input 
                             class="form-input" 
                             type="text" 
-                            name="name" 
-                            value="{{ old('name') }}" 
-                            placeholder="Enter full name"
-                            required
+                            name="employee_id" 
+                            value="{{ old('employee_id') }}" 
+                            placeholder="e.g. EMP-001"
                         >
                     </div>
 
-                    <!-- Email Field -->
+                    <!-- Division -->
+                <div class="form-group">
+    <label class="form-label">Division</label>
+    <select 
+        class="form-select" 
+        name="division" 
+        required
+    >
+        <option value="">-- Select Division --</option>
+        <option value="OT" {{ old('division', $user->division ?? '') == 'OT' ? 'selected' : '' }}>OT</option>
+        <option value="OTT" {{ old('division', $user->division ?? '') == 'OTT' ? 'selected' : '' }}>OTT</option>
+        <option value="OTC" {{ old('division', $user->division ?? '') == 'OTC' ? 'selected' : '' }}>OTC</option>
+        <option value="AT" {{ old('division', $user->division ?? '') == 'AT' ? 'selected' : '' }}>AT</option>
+        <option value="OES" {{ old('division', $user->division ?? '') == 'OES' ? 'selected' : '' }}>OES</option>
+        <option value="OG" {{ old('division', $user->division ?? '') == 'OG' ? 'selected' : '' }}>OG</option>
+    </select>
+</div>
+
+
+                    <!-- Department -->
                     <div class="form-group">
-                        <label class="form-label">Email Address</label>
+                        <label class="form-label">Department</label>
                         <input 
                             class="form-input" 
-                            type="email" 
-                            name="email" 
-                            value="{{ old('email') }}" 
-                            placeholder="Enter email address"
-                            required
+                            type="text" 
+                            name="department" 
+                            value="{{ old('department') }}" 
+                            placeholder="e.g. Marketing, Finance"
                         >
                     </div>
 
-                    <!-- Password Field -->
+                    <!-- Designation -->
                     <div class="form-group">
-                        <label class="form-label">Password</label>
+                        <label class="form-label">Designation</label>
                         <input 
                             class="form-input" 
-                            type="password" 
-                            name="password" 
-                            id="password"
-                            placeholder="Enter password"
-                            required
+                            type="text" 
+                            name="designation" 
+                            value="{{ old('designation') }}" 
+                            placeholder="e.g. Manager, Developer"
                         >
                     </div>
 
-                    <!-- Confirm Password Field -->
+                    <!-- Basic Salary -->
                     <div class="form-group">
-                        <label class="form-label">Confirm Password</label>
+                        <label class="form-label">Basic Salary (PKR)</label>
                         <input 
                             class="form-input" 
-                            type="password" 
-                            name="password_confirmation" 
-                            id="confirmPassword"
-                            placeholder="Confirm password"
-                            required
+                            type="number" 
+                            name="basic_salary" 
+                            value="{{ old('basic_salary') }}" 
+                            placeholder="e.g. 75000"
+                            step="0.01"
                         >
-                        <div class="password-match" id="passwordMatch"></div>
                     </div>
 
-                    <!-- Phone Field -->
+                    <!-- Mobile Allowance -->
                     <div class="form-group">
-                        <label class="form-label">Phone Number</label>
+                        <label class="form-label">Mobile Allowance (PKR)</label>
                         <input 
                             class="form-input" 
-                            type="tel" 
-                            name="phone" 
-                            value="{{ old('phone') }}" 
-                            placeholder="Enter phone number"
+                            type="number" 
+                            name="mobile_allowance" 
+                            value="{{ old('mobile_allowance') }}" 
+                            placeholder="e.g. 5000"
+                            step="0.01"
                         >
                     </div>
+                </div>
 
-                    <!-- Roles Selection -->
-                    <div class="form-group">
-                        <label class="form-label">User Roles</label>
-                        <div class="roles-container">
-                            @foreach($roles as $role)
-                                <div class="role-option">
-                                    <input 
-                                        type="checkbox" 
-                                        name="roles[]" 
-                                        value="{{ $role->name }}" 
-                                        id="role-{{ $role->id }}"
-                                        {{ in_array($role->name, old('roles', [])) ? 'checked' : '' }}
-                                    >
-                                    <label for="role-{{ $role->id }}" style="cursor: pointer; margin: 0;">
-                                        {{ $role->name }}
-                                    </label>
-                                </div>
-                            @endforeach
-                        </div>
+                <!-- Roles Selection -->
+                <div class="form-group mt-6">
+                    <label class="form-label">User Roles</label>
+                    <div class="roles-container">
+                        @foreach($roles as $role)
+                            <div class="role-option">
+                                <input 
+                                    type="checkbox" 
+                                    name="roles[]" 
+                                    value="{{ $role->name }}" 
+                                    id="role-{{ $role->id }}"
+                                    {{ in_array($role->name, old('roles', [])) ? 'checked' : '' }}
+                                >
+                                <label for="role-{{ $role->id }}" style="cursor: pointer; margin: 0;">
+                                    {{ $role->name }}
+                                </label>
+                            </div>
+                        @endforeach
                     </div>
+                </div>
 
-                    <!-- Form Actions -->
-                    <div class="form-actions">
-                        <a href="{{ route('users.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-times"></i>
-                            Cancel
-                        </a>
-                        <button class="btn btn-primary" type="submit">
-                            <i class="fas fa-user-plus"></i>
-                            Create User
-                        </button>
-                    </div>
-                </form>
-            </div>
+                <!-- Form Actions -->
+                <div class="form-actions mt-6">
+                    <a href="{{ route('users.index') }}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </a>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-user-plus"></i>
+                        Create User
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
+</div>
+
 
     <script>
         // Password confirmation validation
@@ -338,5 +440,9 @@
             });
         });
     </script>
-</body>
-</html>
+
+@endsection
+
+
+
+

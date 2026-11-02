@@ -1,292 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Verification - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            background: #f8fafc;
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-        
-        .verification-container {
-            max-width: 670px;
-            width: 100%;
-        }
-        
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary Slips </title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+   <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    
+    
+   
+    }
         .verification-card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            border: 1px solid #e2e8f0;
-            overflow: hidden;
-        }
-        
-        .card-header {
-            background: #1e40af;
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .card-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-        
-        .card-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 0;
-        }
-        
-        .card-subtitle {
-            opacity: 0.9;
-            font-size: 0.95rem;
-            margin: 0;
-            color: #dbeafe;
-        }
-        
-        .card-body {
-            padding: 2rem;
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-label {
-            display: block;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-        
-        .form-input {
-            width: 100%;
-            padding: 0.875rem 1rem;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-            background: white;
-        }
-        
-        .form-input:focus {
-            outline: none;
-            border-color: #1e40af;
-            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
-        }
-        
-        .form-select {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 16px 12px;
-            padding-right: 2.5rem;
-        }
-        
-        .verify-btn {
-            width: 100%;
-            padding: 1rem 2rem;
-            background: #059669;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-        
-        .verify-btn:hover {
-            background: #047857;
-        }
-        
-        .company-info {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .company-name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #1e40af;
-            margin-bottom: 0.25rem;
-        }
-        
-        .company-tagline {
-            color: #6b7280;
-            font-size: 0.9rem;
-            margin: 0;
-        }
-        
-        .required-field {
-            color: #dc2626;
-            margin-left: 2px;
-        }
-        
-        .input-hint {
-            font-size: 0.8rem;
-            color: #6b7280;
-            margin-top: 0.25rem;
-        }
-    </style>
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+  </style>
 </head>
 <body>
-    <div class="verification-container">
-        <div class="verification-card">
-         
+  
+  
 
-            <!-- Card Header -->
-            <div class="card-header">
-                <div class="header-content">
-                    <div class="card-icon">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
-                    <div>
-                        <h1 class="card-title">Identity Verification</h1>
-                        <p class="card-subtitle">Please provide your employee details</p>
-                    </div>
-                </div>
-            </div>
+  @extends('employeeheader')
 
-            <!-- Card Body -->
-            <div class="card-body">
-                <form method="POST" action="{{ route('verify.store') }}">
-                    @csrf
-                    <input type="hidden" name="redirect" value="{{ $redirect }}">
+@section('title', 'Employee Dashboard')
 
-                    <!-- Name Field -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Full Name <span class="required-field">*</span>
-                        </label>
-                        <input 
-                            type="text" 
-                            name="name" 
-                            class="form-input" 
-                            placeholder="Enter your full name as per records"
-                            required
-                        >
-                        <div class="input-hint">Enter your complete legal name</div>
-                    </div>
+@section('content')
 
-                    <!-- Employee ID Field -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Employee ID <span class="required-field">*</span>
-                        </label>
-                        <input 
-                            type="text" 
-                            name="employee_id" 
-                            class="form-input" 
-                            placeholder="Enter your employee identification number"
-                            required
-                        >
-                        <div class="input-hint">Your unique employee identification number</div>
-                    </div>
 
-                    <!-- Department Field -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Department <span class="required-field">*</span>
-                        </label>
-                        <select name="department" class="form-input form-select" required>
-                            <option value="">Select your department</option>
-                            @foreach($departments as $dept)
-                                <option value="{{ $dept }}">{{ $dept }}</option>
-                            @endforeach
-                        </select>
-                        <div class="input-hint">Choose your current department</div>
-                    </div>
+    <main class="main-content  min-h-screen flex items-center justify-center py-10 px-0 md:px-4">
 
-                    <!-- Submit Button -->
-                    <button type="submit" class="verify-btn">
-                        <i class="fas fa-shield-check"></i>
-                        Verify & Continue
-                    </button>
-                </form>
-            </div>
+
+  <div class="verification-container w-[95%] sm:w-[90%] md:max-w-5xl mx-auto p-0 md:p-4 sm:p-6">
+    <div class="verification-card bg-white/90 border border-indigo-100 shadow-2xl rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.01] hover:shadow-indigo-300/40">
+
+      <!-- Header -->
+      <div class="card-header bg-gradient-to-r from-indigo-700 to-indigo-500 p-6 text-white">
+        <div class="flex items-start gap-4">
+          <div class="card-icon bg-white/20 p-3 rounded-xl flex items-center justify-center">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.275a11.012 11.012 0 010 14.555A11.012 11.012 0 013.382 7.275A10.99 10.99 0 0112 2c2.403 0 4.673.873 6.47 2.403z" />
+            </svg>
+          </div>
+          <div>
+            
+            <p class="text-sm text-indigo-200 mt-1">Confirm your corporate identity details</p>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <script>
-        // Form validation
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.querySelector('form');
-            const inputs = form.querySelectorAll('input, select');
-            
-            // Real-time validation
-            inputs.forEach(input => {
-                input.addEventListener('blur', function() {
-                    if (this.value.trim() === '' && this.hasAttribute('required')) {
-                        this.style.borderColor = '#dc2626';
-                    } else {
-                        this.style.borderColor = '#059669';
-                    }
-                });
-                
-                input.addEventListener('input', function() {
-                    if (this.value.trim() !== '') {
-                        this.style.borderColor = '#059669';
-                    } else {
-                        this.style.borderColor = '#d1d5db';
-                    }
-                });
-            });
-            
-            // Form submission validation
-            form.addEventListener('submit', function(e) {
-                let isValid = true;
-                const requiredFields = form.querySelectorAll('[required]');
-                
-                requiredFields.forEach(field => {
-                    if (!field.value.trim()) {
-                        isValid = false;
-                        field.style.borderColor = '#dc2626';
-                        field.focus();
-                    }
-                });
-                
-                if (!isValid) {
-                    e.preventDefault();
-                    alert('Please fill in all required fields marked with *');
-                }
-            });
-        });
-    </script>
+      <!-- Body -->
+      <div class="card-body p-6 sm:p-8 bg-white/70">
+        <form method="POST" action="{{ route('verify.store') }}" class="space-y-6">
+          @csrf
+          <input type="hidden" name="redirect" value="{{ $redirect }}">
+
+          <!-- Full Name -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2 text-sm">Full Name 
+              <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="name" 
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none placeholder:text-gray-400 placeholder:text-sm transition duration-150"
+              placeholder="Your name as per official records"
+              required
+            >
+            <p class="text-xs text-gray-400 mt-1">Enter your complete legal name.</p>
+          </div>
+
+          <!-- Employee ID -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2 text-sm">Employee ID 
+              <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="employee_id" 
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none placeholder:text-gray-400 placeholder:text-sm transition duration-150"
+              placeholder="Your unique employee ID number"
+              required
+            >
+            <p class="text-xs text-gray-400 mt-1">Use your assigned employee identification number.</p>
+          </div>
+
+          <!-- Department -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2 text-sm">Department 
+              <span class="text-red-500">*</span>
+            </label>
+            <select 
+              name="department" 
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none bg-white appearance-none placeholder:text-gray-400 placeholder:text-sm transition duration-150"
+              required
+            >
+              <option value="" disabled selected>Select your active department</option>
+              @foreach($departments as $dept)
+                <option value="{{ $dept }}">{{ $dept }}</option>
+              @endforeach
+            </select>
+            <p class="text-xs text-gray-400 mt-1">Choose the department you currently work in.</p>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit"
+            class="w-full bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold py-3.5 rounded-lg transition-all duration-300 ease-in-out shadow-md shadow-indigo-500/40 flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            Submit for Verification
+          </button>
+        </form>
+      </div>
+
+  
+      </div>
+
+    </div>
+  </div>
+  <!-- Custom Responsive CSS -->
+  <style>
+    @media (max-width: 768px) {
+      .card-header {
+        text-align: center;
+      }
+      .header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: start;
+      }
+      .font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+      .card-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-title {
+        font-size: 1.25rem;
+      }
+      .form-input {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .verify-btn {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 355px) {
+      .card-header {
+        padding: 1rem;
+      }
+      .card-body {
+        padding: 1rem;
+      }
+      .card-title {
+        font-size: 1.1rem;
+      }
+      .form-input {
+        font-size: 13px;
+      }
+      .verify-btn {
+        padding: 0.7rem;
+        font-size: 13px;
+      }
+    }
+  </style>
+</main>
+
+
+@endsection
+
+  
+ 
+
+
+
 </body>
 </html>
+

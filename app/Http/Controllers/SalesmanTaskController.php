@@ -10,12 +10,29 @@ use App\Mail\TaskApprovalMail;
 use Illuminate\Support\Facades\Mail;
 
 class SalesmanTaskController extends Controller {
+public function __construct()
+{
+    $this->middleware('permission:task-list')->only([ 'show', 'userTasks']);
+    $this->middleware('permission:task-create')->only(['create', 'store']);
+    $this->middleware('permission:task-edit')->only(['edit', 'update']);
+    $this->middleware('permission:task-delete')->only(['destroy']);
+    $this->middleware('permission:task-approve')->only(['taskApproval']);
+    $this->middleware('permission:task-progress')->only(['progress']);
+        $this->middleware('permission:salesman-oes-users')->only(['oesUsers']);
+    $this->middleware('permission:salesman-ott-users')->only(['ottUsers']);
+    $this->middleware('permission:salesman-at-users')->only(['atUsers']);
+    $this->middleware('permission:salesman-ot-users')->only(['otUsers']);
+    $this->middleware('permission:salesman-otr-users')->only(['otrUsers']);
+}
 
     public function create() {
         $users = User::all();
         return view('salesman_tasks.create', compact('users'));
     }
-
+ public function teamleadcreate() {
+        $users = User::all();
+        return view('salesman_tasks.teamleadcreate', compact('users'));
+    }
     public function store(Request $request) {
        $request->validate([
             'title' => 'required|string|max:255',
@@ -27,6 +44,8 @@ class SalesmanTaskController extends Controller {
             'overall_priority' => 'required|in:low,medium,high',
             'target' => 'nullable|string|max:500',
             'team_lead_id' => 'required|exists:users,id',
+                'department' => 'required|in:OES,OTT,AT,OT,OTR', // dd thi
+
         ]);
 
         $task = SalesmanTask::create([
@@ -41,11 +60,68 @@ class SalesmanTaskController extends Controller {
             'overall_priority' => $request->overall_priority,
             'target' => $request->target,
             'team_lead_id' => $request->team_lead_id,
+                'department' => $request->department, 
+
         ]);
 
-        return redirect()->route('salesman-tasks.create')
+        return redirect()->route('home')
             ->with('success', 'Task created successfully with individual priorities!');
     }
+// Shared logic
+private function usersByDepartment($departmentCode)
+{
+    $users = User::all()->map(function ($user) use ($departmentCode) {
+        $tasks = SalesmanTask::whereJsonContains('assigned_to', (string) $user->id)
+            ->where('department', $departmentCode)
+            ->get();
+
+        if ($tasks->count() === 0) return null;
+
+        $user->total_tasks = $tasks->count();
+        $user->completed_tasks = $tasks->where('progress', 100)->count();
+        $user->active_tasks = $tasks->where('is_active', true)->count();
+        $user->expired_tasks = $tasks->where('is_expired', true)
+                                     ->where('progress', '<', 100)->count();
+        $user->overall_progress = $tasks->count() > 0 
+            ? round($tasks->sum('progress') / $tasks->count()) 
+            : 0;
+
+        return $user;
+    })->filter();
+
+    return $users;
+}
+
+// Department-specific methods
+public function oesUsers()
+{
+    $users = $this->usersByDepartment('OES');
+    return view('salesman_tasks.departments.oes', compact('users'));
+}
+
+public function ottUsers()
+{
+    $users = $this->usersByDepartment('OTT');
+    return view('salesman_tasks.departments.ott', compact('users'));
+}
+
+public function otUsers()
+{
+    $users = $this->usersByDepartment('OT');
+    return view('salesman_tasks.departments.ot', compact('users'));
+}
+
+public function atUsers()
+{
+    $users = $this->usersByDepartment('AT');
+    return view('salesman_tasks.departments.at', compact('users'));
+}
+
+public function otrUsers()
+{
+    $users = $this->usersByDepartment('OTR');
+    return view('salesman_tasks.departments.otr', compact('users'));
+}
 
     // All Users List Page
    public function index()
@@ -88,9 +164,8 @@ public function userTasks($userId = null)
         $user = auth()->user(); // Default to current user if no ID provided
     }
         
-    // Get tasks for the specific user
-    $tasks = SalesmanTask::whereJsonContains('assigned_to', (string) $user->id)
-        ->with(['progresses' => function($q) use ($user) {
+    // Get ALL tasks (not just assigned to this user)
+    $tasks = SalesmanTask::with(['progresses' => function($q) use ($user) {
             $q->where('user_id', $user->id)
               ->where('approval_status', 'approved')
               ->orderBy('created_at', 'desc');
@@ -100,7 +175,7 @@ public function userTasks($userId = null)
         ->orderBy('end_date', 'asc')
         ->get()
         ->map(function($task) use ($user) {
-            // Calculate progress
+            // Calculate progress for this specific user
             $totalTasks = count($task->tasks ?? []);
             $userProgress = $task->progresses->first();
             $completedTasks = $userProgress ? count(array_filter($userProgress->task_completion ?? [])) : 0;
@@ -151,7 +226,7 @@ public function userTasks($userId = null)
         });
 
     // Calculate REAL progress statistics by time period (INCLUDING expired tasks with penalty)
-    $progressStats = $this->calculateRealProgressStats($tasks);
+    $progressStats = $this->calculateRealProgressStats($tasks, $user->id);
 
     // Calculate total expired tasks and penalty for the view
     $totalExpiredTasks = $tasks->where('is_expired', true)->where('progress', '<', 100)->count();
@@ -161,6 +236,53 @@ public function userTasks($userId = null)
                           ($progressStats['yearly']['expired_penalty'] ?? 0);
 
     return view('salesman_tasks.user_tasks', compact('user', 'users', 'tasks', 'progressStats', 'totalExpiredTasks', 'totalExpiredPenalty'));
+}
+public function edit($id)
+{
+    $task = SalesmanTask::findOrFail($id);
+    $users = User::all();
+    return view('salesman_tasks.edit', compact('task', 'users'));
+}
+
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'tasks' => 'required|array',
+        'priorities' => 'required|array',
+        'assigned_to' => 'required|array',
+        'task_type' => 'required|string',
+        'overall_priority' => 'required|in:low,medium,high',
+        'target' => 'nullable|string|max:500',
+        'team_lead_id' => 'required|exists:users,id',
+    ]);
+
+    $task = SalesmanTask::findOrFail($id);
+
+    $task->update([
+        'title' => $request->title,
+        'description' => $request->description,
+        'tasks' => $request->tasks,
+        'task_priorities' => $request->priorities,
+        'assigned_to' => $request->assigned_to,
+        'start_date' => $request->start_date,
+        'end_date' => $request->end_date,
+        'task_type' => $request->task_type,
+        'overall_priority' => $request->overall_priority,
+        'target' => $request->target,
+        'team_lead_id' => $request->team_lead_id,
+    ]);
+
+    return redirect()->route('salesman-tasks.index')->with('success', 'Task updated successfully!');
+}
+
+public function destroy($id)
+{
+    $task = SalesmanTask::findOrFail($id);
+    $task->delete();
+
+    
 }
 
     public function dashboard() {
@@ -210,6 +332,11 @@ public function userTasks($userId = null)
         // ✅ Approve or reject
         $progress->approval_status = $action === 'approve' ? 'approved' : 'rejected';
         $progress->save();
+
+        if ($action === 'approve') {
+            $indexer = new \App\Services\SkillIndexer();
+            $indexer->adjustSkillsForEmployee($progress->user_id);
+        }
 
         return redirect()->route('salesman-tasks.show', $progress->task_id)
             ->with('success', "Task progress has been {$progress->approval_status}!");
@@ -286,7 +413,7 @@ public function userTasks($userId = null)
             });
 
         // Calculate REAL progress statistics by time period (INCLUDING expired tasks with penalty)
-        $progressStats = $this->calculateRealProgressStats($tasks);
+        $progressStats = $this->calculateRealProgressStats($tasks, $user->id);
 
         // Calculate total expired tasks and penalty for the view
         $totalExpiredTasks = $tasks->where('is_expired', true)->where('progress', '<', 100)->count();
@@ -298,7 +425,7 @@ public function userTasks($userId = null)
         return view('salesman_tasks.my_tasks', compact('tasks', 'progressStats', 'totalExpiredTasks', 'totalExpiredPenalty'));
     }
 
-    private function calculateRealProgressStats($tasks) {
+    private function calculateRealProgressStats($tasks, $userId = null) {
         $now = Carbon::now();
         $today = $now->toDateString();
         $weekStart = $now->copy()->startOfWeek()->toDateString();
@@ -344,12 +471,18 @@ public function userTasks($userId = null)
             ]
         ];
 
+        $penaltyClassifier = new \App\Services\PenaltyClassifier();
+
         foreach ($tasks as $task) {
             $taskDate = Carbon::parse($task->created_at)->toDateString();
             $isExpired = $task->is_expired && $task->progress < 100;
             
             // Calculate penalty for expired tasks (50% penalty for incomplete expired tasks)
-            $penalty = $isExpired ? ($task->total_tasks - $task->completed_tasks) * 0.5 : 0;
+            $scalingFactor = 1.0;
+            if ($isExpired && $userId) {
+                $scalingFactor = $penaltyClassifier->getPenaltyScalingFactor($userId, $task);
+            }
+            $penalty = $isExpired ? ($task->total_tasks - $task->completed_tasks) * 0.5 * $scalingFactor : 0;
             
             // Daily progress (tasks due today)
             if ($taskDate == $today) {

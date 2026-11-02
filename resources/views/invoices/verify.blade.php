@@ -1,5 +1,6 @@
-<!-- resources/views/expenses/verify.blade.php -->
-@extends('layouts.app')
+    @extends('employeeheader')
+
+@section('title', 'Employee Dashboard - syergyflow ')
 
 @section('content')
 <div class="card">

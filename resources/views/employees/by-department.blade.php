@@ -1,9 +1,14 @@
+@extends('dashboard-sidebar')
+
+@section('title', 'Employee Dashboard - syergyflow ')
+
+@section('content')
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $department }} Department - Ocentra Group</title>
+    <title>{{ $department }} Department - syergyflow </title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -27,11 +32,7 @@
             min-height: 100vh;
         }
 
-        .dashboard-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
+        
 
         /* Header Styles */
         .department-header {
@@ -496,6 +497,24 @@
                                     Manage Funds
                                 </a>
                             </td>
+                            <td class="action-cell space-x-2">
+    <!-- Edit Employee -->
+    <a href="{{ route('employees.edit', $e) }}" class="btn btn-primary">
+        <i class="fas fa-edit"></i> Edit
+    </a>
+
+    <!-- Delete Employee -->
+    <form action="{{ route('employees.destroy', $e) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this employee?');">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+    </form>
+
+   
+</td>
+
                         </tr>
                         @endforeach
                     </tbody>
@@ -555,3 +574,6 @@
     </script>
 </body>
 </html>
+
+
+@endsection

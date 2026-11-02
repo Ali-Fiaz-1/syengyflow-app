@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Invoices - {{ $projectName }} | Ocentra Group</title>
+    <title>Project Invoices - {{ $projectName }} | syergyflow </title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -337,6 +337,12 @@
     </style>
 </head>
 <body>
+     
+@extends('employeeheader')
+
+@section('title', 'Assign Knowledge of Skill - syergyflow ')
+
+@section('content')
     <div class="dashboard-container">
         <!-- Back Button -->
         <a href="{{ url()->previous() }}" class="back-btn">
@@ -470,10 +476,23 @@
                                         <i class="fas fa-eye"></i>
                                         View
                                     </a>
-                                    <a href="{{ route('invoices.edit', $invoice->id) }}" class="btn btn-warning">
-                                        <i class="fas fa-edit"></i>
-                                        Edit
-                                    </a>
+    <!-- Edit -->
+    <a href="{{ route('invoices.edit', $invoice->id) }}"
+       class="inline-flex items-center px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition">
+        <i class="fas fa-edit mr-1"></i> Edit
+    </a>
+
+    <!-- Delete -->
+    <form action="{{ route('invoices.destroy', $invoice->id) }}" method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this invoice?');">
+        @csrf
+        @method('DELETE')
+        <button type="submit"
+                class="inline-flex items-center px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition">
+            <i class="fas fa-trash mr-1"></i> Delete
+        </button>
+    </form>
+
                                 </div>
                             </td>
                         </tr>
@@ -541,5 +560,6 @@
         `;
         document.head.appendChild(style);
     </script>
+    @endsection
 </body>
 </html>

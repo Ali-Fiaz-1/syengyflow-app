@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salary Slips - Ocentra Group</title>
+    <title>Salary</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -306,7 +306,7 @@
                 <div class="stat-icon">
                     <i class="fas fa-building"></i>
                 </div>
-                <div class="stat-label">Ocentra Group</div>
+                <div class="stat-label">syergyflow </div>
             </div>
         </div>
 
@@ -361,11 +361,36 @@
                                     Processed
                                 </span>
                             </td>
-                            <td class="action-cell">
-                             <a href="{{ route('salary-slips.adminshow', $slip->id) }}" class="view-btn">
-    <i class="fas fa-eye"></i>
-    View
-</a>
+                            <td class="action-cell flex space-x-2">
+                                <!-- Edit Button -->
+    {{-- Edit Button --}}
+@can('slip-edit')
+    <a href="{{ route('salary-slips.edit', $slip->id) }}" class="edit-btn">
+        <i class="fas fa-edit"></i> Edit
+    </a>
+@endcan
+
+{{-- Delete Button --}}
+@can('slip-delete')
+    <form action="{{ route('salary-slips.destroy', $slip->id) }}" 
+          method="POST" 
+          class="d-inline"
+          onsubmit="return confirm('Are you sure you want to delete this salary slip?');">
+        @csrf
+        @method('DELETE')
+        <button class="delete-btn" type="submit">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+    </form>
+@endcan
+
+{{-- View Button --}}
+@can('slip-view-pdf')
+    <a href="{{ route('salary-slips.show', $slip->id) }}" class="view-btn">
+        <i class="fas fa-eye"></i> View
+    </a>
+@endcan
+
 
                             </td>
                         </tr>
@@ -375,7 +400,44 @@
             </div>
         @endif
     </div>
+<style>
+    .view-btn, .edit-btn, .delete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    color: #fff;
+}
 
+.view-btn {
+    background-color: #007bff;
+}
+.view-btn:hover {
+    background-color: #0056b3;
+}
+
+.edit-btn {
+    background-color: #ffc107;
+    color: #000;
+}
+.edit-btn:hover {
+    background-color: #e0a800;
+    color: #000;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+.delete-btn:hover {
+    background-color: #b02a37;
+}
+
+</style>
     <script>
         // Add professional interactions
         document.addEventListener('DOMContentLoaded', function() {

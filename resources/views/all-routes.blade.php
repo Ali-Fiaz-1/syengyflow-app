@@ -3,62 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+    <title>Admin Dashboard - synergyflow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --primary: #1e40af;
             --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
             --secondary: #64748b;
-            --success: #059669;
-            --warning: #d97706;
-            --danger: #dc2626;
-            --bg: #f8fafc;
-            --sidebar-bg: #1e293b;
-            --sidebar-text: #f1f5f9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --sidebar-bg: #0f172a;
+            --sidebar-text: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        body {
-            background: var(--bg);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+       
 
         .dashboard-container {
             display: flex;
             min-height: 100vh;
         }
 
-        /* Sidebar Styles */
-        .sidebar {
-            width: 280px;
-            background: var(--sidebar-bg);
-            color: var(--sidebar-text);
-            transition: all 0.3s ease;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-            z-index: 1000;
-        }
+      
+        
 
         .sidebar-header {
             padding: 1.5rem;
             border-bottom: 1px solid #334155;
             text-align: center;
+            background: rgba(15, 23, 42, 0.95);
         }
 
-        .company-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
+    
+
 
         .sidebar-nav {
             padding: 1rem 0;
@@ -75,244 +60,304 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
             padding: 0 1.5rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
         }
 
         .nav-item {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            padding: 0.75rem 1.5rem;
+            padding: 0.875rem 1.5rem;
             color: #cbd5e1;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: var(--transition);
             border-left: 3px solid transparent;
+            font-weight: 500;
         }
 
         .nav-item:hover {
-            background: #334155;
+            background: rgba(30, 64, 175, 0.2);
             color: white;
-            border-left-color: var(--primary);
+            border-left-color: var(--primary-light);
+            padding-left: 1.75rem;
         }
 
         .nav-item.active {
-            background: #334155;
+            background: rgba(30, 64, 175, 0.3);
             color: white;
-            border-left-color: var(--primary);
+            border-left-color: var(--primary-light);
         }
 
         .nav-item i {
             width: 20px;
             text-align: center;
+            font-size: 1.1rem;
         }
 
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            margin-left: 280px;
-            padding: 2rem;
-        }
+      
 
         .header {
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
             margin-bottom: 2rem;
-            padding-bottom: 1rem;
+            padding-bottom: 1.5rem;
             border-bottom: 1px solid #e2e8f0;
         }
 
         .header-title {
             font-size: 1.875rem;
-            font-weight: 700;
-            color: #1e293b;
+            font-weight: 800;
+            color: var(--dark);
             margin: 0;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .user-menu {
             display: flex;
             align-items: center;
             gap: 1rem;
+            background: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
         }
 
         .user-avatar {
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-weight: 600;
-        }
-
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .stat-header {
-            display: flex;
-            justify-content: between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-        }
-
-        .stat-icon.primary { background: #dbeafe; color: var(--primary); }
-        .stat-icon.success { background: #d1fae5; color: var(--success); }
-        .stat-icon.warning { background: #fef3c7; color: var(--warning); }
-        .stat-icon.danger { background: #fee2e2; color: var(--danger); }
-
-        .stat-number {
-            font-size: 2rem;
             font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
         }
 
-        .stat-label {
-            font-size: 0.875rem;
-            color: #64748b;
-            font-weight: 500;
-        }
+        /* ========== STATS GRID ========== */
+        
 
-        /* Quick Actions */
+        .trend-up { color: var(--success); }
+        .trend-down { color: var(--danger); }
+
+        /* ========== QUICK ACTIONS ========== */
         .quick-actions {
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e2e8f0;
-            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f1f5f9;
+            padding: 1.75rem;
             margin-bottom: 2rem;
         }
 
         .section-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #1e293b;
-            margin-bottom: 1rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.25rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
         }
 
         .actions-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1rem;
         }
 
         .action-btn {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 1rem;
+            gap: 0.875rem;
+            padding: 1.25rem;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
+            border-radius: 12px;
             text-decoration: none;
             color: #374151;
-            transition: all 0.2s;
+            transition: var(--transition);
+            font-weight: 500;
         }
 
         .action-btn:hover {
             background: var(--primary);
             color: white;
-            transform: translateY(-1px);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.3);
         }
 
         .action-btn i {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
         }
 
-        /* Recent Activity */
-        .recent-activity {
+        /* ========== DEPARTMENT CARDS ========== */
+        .department-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dept-stat-card {
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e2e8f0;
-            padding: 1.5rem;
+            padding: 1.75rem;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .activity-list {
-            space-y: 1rem;
+        .dept-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
         }
 
-        .activity-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            border-radius: 8px;
-            transition: background 0.2s;
+        .dept-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
-        .activity-item:hover {
-            background: #f8fafc;
+        .dept-icon {
+            margin-bottom: 1rem;
         }
 
-        .activity-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1rem;
+        .dept-icon i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .activity-content {
-            flex: 1;
-        }
-
-        .activity-title {
-            font-weight: 500;
-            color: #1e293b;
+        .dept-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
             margin-bottom: 0.25rem;
         }
 
-        .activity-time {
+        .dept-code {
             font-size: 0.875rem;
             color: #64748b;
+            margin-bottom: 1rem;
         }
 
-        /* Mobile Menu Button */
+        .dept-count {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+        }
+
+        /* ========== FINANCIAL TABLE ========== */
+        .financial-table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .table-header h4 {
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .financial-table thead {
+            background: #f8fafc;
+        }
+
+        .financial-table th {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--dark);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .financial-table td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .financial-table tbody tr {
+            transition: var(--transition);
+        }
+
+        .financial-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .profit-positive {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .profit-negative {
+            color: var(--danger);
+            font-weight: 700;
+        }
+ .imageissue{
+            display:none;
+            
+        }
+        .badge-count {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
         .mobile-menu-btn {
             display: none;
-            background: none;
+            background: white;
             border: none;
             font-size: 1.5rem;
-            color: #374151;
+            color: var(--dark);
             cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
         }
 
         @media (max-width: 1024px) {
@@ -335,10 +380,14 @@
 
         @media (max-width: 768px) {
             .main-content {
-                padding: 1rem;
+                padding: 1.5rem;
             }
 
             .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .department-stats {
                 grid-template-columns: 1fr;
             }
 
@@ -346,179 +395,198 @@
                 grid-template-columns: 1fr;
             }
         }
+        
+       
     </style>
 </head>
 <body>
-    <div class="dashboard-container" x-data="{ mobileMenuOpen: false }">
-        <!-- Sidebar -->
-        <div class="sidebar" :class="{ 'mobile-open': mobileMenuOpen }">
-            <div class="sidebar-header">
-                <div class="company-logo">
-                    <i class="fas fa-building"></i>
-                    Ocentra Group
-                </div>
-            </div>
+   
+@extends('dashboard-sidebar')
 
-            <nav class="sidebar-nav">
-                <!-- Dashboard Section -->
-                <div class="nav-section">
-                    <div class="nav-title">Main</div>
-                    <a href="#" class="nav-item active">
-                        <i class="fas fa-tachometer-alt"></i>
-                        Dashboard
-                    </a>
-                </div>
+@section('title', 'Assign Knowledge of Skill - synergyflow Group')
 
-                <!-- Employee Management -->
-                <div class="nav-section">
-                    <div class="nav-title">Employee Management</div>
-                   <a href="{{ route('employee.index') }}" class="nav-item">
-                        <i class="fas fa-file-invoice-dollar"></i>
-              Employee Bio Data
-                    </a>
-                   
-                    <a href="{{ route('salary-slips.users') }}" class="nav-item">
-                        <i class="fas fa-id-card"></i>
-                   Employees Salary Slips
-                    </a>
-                     <a href="{{ route('salary-slips.create') }}" class="nav-item">
-                        <i class="fas fa-file-invoice-dollar"></i>
-                       Create Salary Slips
-                    </a>
-                </div>
-
-                <!-- Financial Management -->
-                <div class="nav-section">
-                    <div class="nav-title">Financial Management</div>
-                      <a href="{{ route('employees.index') }}" class="nav-item">
-                        <i class="fas fa-users"></i>
-                       Funds Book
-                    </a>
-                     <a href="{{ route('employees.create') }}" class="nav-item">
-                        <i class="fas fa-users"></i>
-                       Add Funds 
-                    </a>
-                    <a href="{{ route('expenses.index') }}" class="nav-item">
-                        <i class="fas fa-receipt"></i>
-                       Expenses Book
-                    </a>
-                    <a href="{{ route('expenses.create') }}" class="nav-item">
-                        <i class="fas fa-receipt"></i>
-                       Create Expense
-                    </a>
-                    <a href="{{ route('invoices.departments') }}" class="nav-item">
-                        <i class="fas fa-file-invoice"></i>
-                      Invoices Book
-                    </a>
-                    <a href="{{ route('purchase-orders.index') }}" class="nav-item">
-                        <i class="fas fa-shopping-cart"></i>
-                    Purchase Orders Book
-                    </a>
-                       <a href="{{ route('purchase-orders.create') }}" class="nav-item">
-                        <i class="fas fa-shopping-cart"></i>
-                       Create Purchase Orders
-                    </a>
-                </div>
-
-                <!-- User Management -->
-                <div class="nav-section">
-                    <div class="nav-title">User Management</div>
-                    <a href="{{ route('users.index') }}" class="nav-item">
-                        <i class="fas fa-user-cog"></i>
-                        Users Login Book
-                    </a>
-                      <a href="{{ route('users.create') }}" class="nav-item">
-                        <i class="fas fa-user-cog"></i>
-                     User Login Create
-                    </a>
-                    <a href="{{ route('roles.index') }}" class="nav-item">
-                        <i class="fas fa-shield-alt"></i>
-                        Roles
-                    </a>
-                    <a href="{{ route('roles.index') }}" class="nav-item">
-                        <i class="fas fa-shield-alt"></i>
-                        Manage Roles User
-                    </a>
-                     <a href="{{ route('roles.create') }}" class="nav-item">
-                        <i class="fas fa-shield-alt"></i>
-                        Add Roles User
-                    </a>
-                </div>
-
-               
-            </nav>
-        </div>
-
+@section('content')
         <!-- Main Content -->
-        <div class="main-content">
-            <!-- Header -->
-            <div class="header">
-                <button class="mobile-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <h1 class="header-title">Admin Dashboard</h1>
-                <div class="user-menu">
-                    <div class="user-avatar">
-                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+            <!-- 🤖 AI Financial Executive Summary & Liquidity Warnings -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #1f2937 0%, #111827 100%); color: white; border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div class="card-body p-4 sm:p-5">
+                    <h4 class="card-title d-flex align-items-center gap-2 mb-3 font-semibold" style="color: #fbbf24; font-size: 1.4rem;">
+                        <i class="fas fa-robot text-warning"></i> AI Financial Executive Summary
+                    </h4>
+                    <p class="card-text text-gray-300 mb-4" style="line-height: 1.7; font-size: 0.95rem; white-space: pre-line;">
+                        {{ $financialSummary }}
+                    </p>
+                    
+                    @if(count($liquidityAlerts) > 0)
+                        <hr style="border-color: rgba(255,255,255,0.15); margin: 1.5rem 0;">
+                        <h5 class="text-uppercase tracking-wider font-bold mb-3 flex items-center gap-2 text-danger animate-pulse" style="font-size: 0.85rem; color: #f87171;">
+                            <i class="fas fa-exclamation-triangle"></i> Liquidity Burn Warnings
+                        </h5>
+                        <div class="space-y-3">
+                            @foreach($liquidityAlerts as $alert)
+                                <div class="p-3.5 rounded-xl border border-red-500/30 flex flex-col sm:flex-row justify-between gap-3 items-start sm:items-center" style="background: rgba(239, 68, 68, 0.15); margin-bottom: 12px;">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full flex items-center justify-center bg-red-500/20 text-red-300 font-bold border border-red-500/30">
+                                            {{ $alert['code'] }}
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white">{{ $alert['name'] }} remaining balance: ₨ {{ number_format($alert['balance']) }}</div>
+                                            <div class="text-xs text-gray-300">Daily Burn Velocity: ₨ {{ number_format($alert['burn_rate']) }}/day</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end mt-2 sm:mt-0">
+                                        <span class="badge bg-danger text-white text-uppercase px-3 py-1.5 font-bold" style="font-size: 0.75rem; border-radius: 8px;">
+                                            {{ $alert['status'] }} depletion in {{ $alert['days_remaining'] }} days ({{ $alert['exhaustion_date'] }})
+                                        </span>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <hr style="border-color: rgba(255,255,255,0.12); margin: 1.5rem 0;">
+                        <p class="text-xs text-success mb-0 flex items-center gap-1.5 font-semibold">
+                            <i class="fas fa-check-circle"></i> All department petty cash liquidities are projected to run safely through this month.
+                        </p>
+                    @endif
+                </div>
+            </div>
+
+            <!-- 📄 Corporate Policy & Reading Auditing Section -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; background: white; border: 1px solid #e2e8f0; margin-bottom: 24px;">
+                <div class="card-header p-4" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="margin: 0; font-size: 1.3rem; font-weight: 600; display: flex; align-items: center; gap: 8px; color: white;">
+                        <i class="fas fa-user-shield"></i> Adaptive Policy Reading Compliance Audits
+                    </h4>
+                    <span class="badge {{ $complianceStats['variances'] > 0 ? 'bg-danger' : 'bg-success' }} text-white px-3 py-1.5 font-bold" style="font-size: 0.8rem; border-radius: 8px;">
+                        {{ $complianceStats['variances'] }} Variances Flagged
+                    </span>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Compliance Stats Grid -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 12px; border-left: 4px solid #1e3a8a; text-align: center;">
+                            <div style="color: #64748b; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Total Audits Run</div>
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #1e293b; margin-top: 5px;">{{ $complianceStats['total'] }}</div>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 12px; border-left: 4px solid #10b981; text-align: center;">
+                            <div style="color: #64748b; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Compliant Accesses</div>
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #10b981; margin-top: 5px;">{{ $complianceStats['compliant'] }}</div>
+                        </div>
+                        <div style="background: #fff8f8; padding: 15px; border-radius: 12px; border-left: 4px solid #ef4444; border: 1px solid #fee2e2; text-align: center;">
+                            <div style="color: #b91c1c; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Compliance Variances</div>
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #ef4444; margin-top: 5px;">{{ $complianceStats['variances'] }}</div>
+                        </div>
                     </div>
-                    <div>
-                        <div style="font-weight: 600; color: #1e293b;">{{ Auth::user()->name }}</div>
-                        <div style="font-size: 0.875rem; color: #64748b;">Administrator</div>
+
+                    <!-- Audit Trail Table -->
+                    <div class="table-responsive">
+                        <table class="financial-table" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f1f5f9; text-align: left;">
+                                    <th style="padding: 12px;">Employee</th>
+                                    <th style="padding: 12px;">Policy Name</th>
+                                    <th style="padding: 12px;">Dwell Time</th>
+                                    <th style="padding: 12px;">Scroll Depth</th>
+                                    <th style="padding: 12px;">Status</th>
+                                    <th style="padding: 12px;">Variance Details</th>
+                                    <th style="padding: 12px;">Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($complianceVariances as $variance)
+                                <tr style="border-bottom: 1px solid #e2e8f0; background: {{ $variance->status == 'variance' ? '#fff5f5' : 'transparent' }};">
+                                    <td style="padding: 12px; font-weight: 600; color: #334155;">
+                                        {{ $variance->user->employeeDetail->employee_name ?? $variance->user->name }}
+                                        <div style="font-size: 0.75rem; color: #64748b; font-weight: 400;">
+                                            {{ $variance->user->employeeDetail->department ?? 'N/A' }}
+                                        </div>
+                                    </td>
+                                    <td style="padding: 12px; color: #475569;">{{ $variance->policy_name }}</td>
+                                    <td style="padding: 12px; font-weight: 600; color: {{ $variance->time_spent_seconds >= 15 ? '#16a34a' : '#dc2626' }};">
+                                        {{ $variance->time_spent_seconds }}s
+                                    </td>
+                                    <td style="padding: 12px; font-weight: 600; color: {{ $variance->scrolled_percentage >= 85 ? '#16a34a' : '#c2410c' }};">
+                                        {{ $variance->scrolled_percentage }}%
+                                    </td>
+                                    <td style="padding: 12px;">
+                                        @if($variance->status == 'variance')
+                                            <span style="background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; border: 1px solid #fca5a5; display: inline-block;">
+                                                ⚠️ VARIANCE
+                                            </span>
+                                        @else
+                                            <span style="background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; border: 1px solid #86efac; display: inline-block;">
+                                                ✔ COMPLIANT
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td style="padding: 12px; color: #b91c1c; font-size: 0.85rem; font-weight: 500; max-width: 250px;">
+                                        {{ $variance->variance_reason ?? '-' }}
+                                    </td>
+                                    <td style="padding: 12px; text-align: left; color: #64748b; font-size: 0.8rem;">
+                                        {{ $variance->created_at->format('M d, Y h:i A') }}
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="7" style="padding: 20px; text-align: center; color: #64748b;">
+                                        No reading compliance audits logged.
+                                    </td>
+                                </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Stats Grid -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div>
-                            <div class="stat-number">156</div>
-                            <div class="stat-label">Total Employees</div>
-                        </div>
-                        <div class="stat-icon primary">
-                            <i class="fas fa-users"></i>
-                        </div>
-                    </div>
+            <div class="financial-table-container">
+                <div class="table-header">
+                    <h4><i class="fas fa-chart-pie"></i> Department Financial Overview</h4>
                 </div>
-
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div>
-                            <div class="stat-number">42</div>
-                            <div class="stat-label">Pending Approvals</div>
-                        </div>
-                        <div class="stat-icon warning">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div>
-                            <div class="stat-number">₨ 1.2M</div>
-                            <div class="stat-label">This Month Expenses</div>
-                        </div>
-                        <div class="stat-icon danger">
-                            <i class="fas fa-money-bill-wave"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div>
-                            <div class="stat-number">98%</div>
-                            <div class="stat-label">System Uptime</div>
-                        </div>
-                        <div class="stat-icon success">
-                            <i class="fas fa-server"></i>
-                        </div>
-                    </div>
+                <div class="table-responsive">
+                    <table class="financial-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Department</th>
+                                <th>Employees</th>
+                                <th>Purchase Orders (₨)</th>
+                                <th>Expenses (₨)</th>
+                                <th>Invoices (₨)</th>
+                                <th>Profit / Loss (₨)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($deptStats as $dept)
+                            <tr>
+                                <td><strong>{{ $dept['code'] }}</strong></td>
+                                <td>{{ $dept['name'] }}</td>
+                                <td><span class="badge-count">{{ $dept['employees'] }}</span></td>
+                                <td>{{ number_format($dept['poAmount']) }}</td>
+                                <td>{{ number_format($dept['expenseAmount']) }}</td>
+                                <td>{{ number_format($dept['invoiceAmount']) }}</td>
+                                <td class="{{ $dept['profitLoss'] >= 0 ? 'profit-positive' : 'profit-negative' }}">
+                                    {{ number_format($dept['profitLoss']) }}
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                        <tfoot style="background: #f8fafc; font-weight: 700;">
+                            <tr>
+                                   <td >OG</td>
+                                <td >OyaGroup</td>
+                                <td><span class="badge-count">{{ $totalEmployees }}</span></td>
+                                <td>{{ number_format($totalPO) }}</td>
+                                <td>{{ number_format($totalExpense) }}</td>
+                                <td>{{ number_format($totalInvoice) }}</td>
+                                <td class="{{ $totalProfitLoss >= 0 ? 'profit-positive' : 'profit-negative' }}">
+                                    {{ number_format($totalProfitLoss) }}
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
                 </div>
             </div>
-
             <!-- Quick Actions -->
             <div class="quick-actions">
                 <h2 class="section-title">
@@ -530,7 +598,7 @@
                         <i class="fas fa-user-plus"></i>
                         <span>Add New User</span>
                     </a>
-                    <a href="{{ route('employees.create') }}" class="action-btn">
+                    <a href="{{ route('patty-cash.create') }}" class="action-btn">
                         <i class="fas fa-user-tie"></i>
                         <span>Create Employee</span>
                     </a>
@@ -545,54 +613,44 @@
                 </div>
             </div>
 
-            <!-- Recent Activity -->
-            <div class="recent-activity">
-                <h2 class="section-title">
-                    <i class="fas fa-history"></i>
-                    Recent Activity
-                </h2>
-                <div class="activity-list">
-                    <div class="activity-item">
-                        <div class="activity-icon" style="background: var(--success);">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <div class="activity-content">
-                            <div class="activity-title">Invoice #INV-001 approved</div>
-                            <div class="activity-time">2 minutes ago</div>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon" style="background: var(--primary);">
-                            <i class="fas fa-user-plus"></i>
-                        </div>
-                        <div class="activity-content">
-                            <div class="activity-title">New employee registered</div>
-                            <div class="activity-time">1 hour ago</div>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon" style="background: var(--warning);">
-                            <i class="fas fa-exclamation-triangle"></i>
-                        </div>
-                        <div class="activity-content">
-                            <div class="activity-title">Expense report requires approval</div>
-                            <div class="activity-time">3 hours ago</div>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon" style="background: var(--danger);">
-                            <i class="fas fa-times-circle"></i>
-                        </div>
-                        <div class="activity-content">
-                            <div class="activity-title">Purchase order rejected</div>
-                            <div class="activity-time">5 hours ago</div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Department Employee Count -->
+       <div class="quick-actions flex ">
+  <div class="flex w-full bg-red-900">
+      <h2 class="section-title">
+        <i class="fas fa-building"></i>
+        Total Employee All Department
+       <span class="badge-count">{{ $totalEmployees }}</span>
+    </h2>
+   
+  </div>
+    <div class="department-stats">
+        @foreach($departments as $code => $name)
+        <div class="dept-stat-card">
+            <div class="dept-icon">
+                <i class="fas fa-building"></i>
             </div>
+            <div class="dept-name">{{ $name }}</div>
+            <div class="dept-code">Code: {{ $code }}</div>
+            <div class="dept-count">{{ $employeeCounts[$code] ?? 0 }}</div>
         </div>
+        @endforeach
     </div>
 
+    
+    <div class="totals-section mt-6">
+      
+       
+    </div>
+</div>
+
+            <!-- Financial Overview Table -->
+           
+        </div>
+    @endsection
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <script>
         // Close mobile menu when clicking outside
         document.addEventListener('click', function(event) {
@@ -603,6 +661,28 @@
                 Alpine.store('mobileMenuOpen', false);
             }
         });
+
+        // Add animation to stat cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            statCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
     </script>
+    
 </body>
 </html>

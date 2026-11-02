@@ -6,9 +6,21 @@
             <h4 class="mb-0"><i class="fas fa-tasks"></i> Create Salesman Task</h4>
         </div>
         <div class="card-body">
+            @include('ai-form-helper', ['formType' => 'task'])
             <form action="{{ route('salesman-tasks.store') }}" method="POST" id="taskForm">
                 @csrf
-                
+                <div class="form-group">
+    <label class="font-weight-bold">Department *</label>
+    <select name="department" class="form-control" required>
+        <option value="">Select Department</option>
+        <option value="OES" {{ old('department') == 'OES' ? 'selected' : '' }}>OES</option>
+        <option value="OTT" {{ old('department') == 'OTT' ? 'selected' : '' }}>OTT</option>
+        <option value="AT" {{ old('department') == 'AT' ? 'selected' : '' }}>AT</option>
+        <option value="OT" {{ old('department') == 'OT' ? 'selected' : '' }}>OT</option>
+        <option value="OTR" {{ old('department') == 'OTR' ? 'selected' : '' }}>OTR</option>
+    </select>
+</div>
+
                 <!-- Basic Information -->
                 <div class="row">
                     <div class="col-md-6">

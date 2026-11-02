@@ -4,8 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Traits\HasRoles;
+
 class Role extends Model
 {
     use HasRoles;
-    protected $fillable = ['name'];
+
+    protected $fillable = [
+        'name',
+        'guard_name', // <- add this
+    ];
 }

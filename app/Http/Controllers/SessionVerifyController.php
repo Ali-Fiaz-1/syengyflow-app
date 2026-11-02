@@ -10,7 +10,7 @@ class SessionVerifyController extends Controller
 public function show(Request $request)
 {
     $redirect = $request->query('redirect', url('/')); 
-    $departments = ['OES','OG','AT','OT','OTR'];
+    $departments = ['OES','OTT','AT','OT','OTR'];
 
     return view('verify', compact('redirect', 'departments'));
 }
@@ -20,9 +20,16 @@ public function verify(Request $request)
     $request->validate([
         'name'        => 'required',
         'employee_id' => 'required',
-        'department'  => 'required|in:OES,OG,AT,OT,OTR',
+        // OTR is the department code used in the form and routes; OTC kept for older records.
+        'department'  => 'required|in:OES,OTT,AT,OT,OTR,OTC',
         'redirect'    => 'nullable|url',
     ]);
+
+    // Only allow redirects back into this site.
+    $redirect = $request->redirect;
+    if (!$redirect || parse_url($redirect, PHP_URL_HOST) !== $request->getHost()) {
+        $redirect = url('/');
+    }
 
     $employee = Employee::where('name', $request->name)
         ->where('employee_id', $request->employee_id)
@@ -39,7 +46,7 @@ public function verify(Request $request)
     ]);
 
     // redirect to the intended page (Expense or Invoice)
-    return redirect($request->redirect ?? url('/'))->with('success', 'Verified.');
+    return redirect($redirect)->with('success', 'Verified.');
 }
 
 

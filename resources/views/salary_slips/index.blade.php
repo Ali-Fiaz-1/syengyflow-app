@@ -1,400 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salary Slips - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            background: #f8fafc;
-            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-            min-height: 100vh;
-        }
+    <title>@yield('title', 'syergyflow  Dashboard')</title>
 
-        .slip-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-        /* Header Styles */
-        .slip-header {
-            background: #ffffff;
-            border-left: 4px solid #1e40af;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border-radius: 0 8px 8px 0;
-        }
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SZP4q0l7VVFdrfqA4c2URhQyZ9GQ8j1X1oTgQZk6y1+eM1BHDcZ+3kPM9EdqY4YmvVpxZdb1zU0eJH3KtyQ4xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-        .slip-header h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .slip-header p {
-            color: #64748b;
-            margin: 8px 0 0 0;
-            font-size: 1.1rem;
-        }
-
-        /* Stats Cards */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: #ffffff;
-            padding: 24px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-            text-align: center;
-        }
-
-        .stat-icon {
-            width: 50px;
-            height: 50px;
-            background: #1e40af;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            color: white;
-            font-size: 1.3rem;
-        }
-
-        .stat-number {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        /* Salary Table */
-        .salary-table-container {
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-            overflow: hidden;
-        }
-
-        .table-header {
-            background: #f8fafc;
-            padding: 20px 24px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .table-header h2 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #1e293b;
-            margin: 0;
-        }
-
-        .salary-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .salary-table th {
-            background: #f1f5f9;
-            padding: 16px 20px;
-            text-align: left;
-            font-weight: 600;
-            color: #475569;
-            font-size: 0.9rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .salary-table td {
-            padding: 20px;
-            border-bottom: 1px solid #f1f5f9;
-            color: #475569;
-        }
-
-        .salary-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .salary-table tr:hover {
-            background: #f8fafc;
-        }
-
-        .month-cell {
-            font-weight: 600;
-            color: #1e293b;
-        }
-
-        .salary-amount {
-            font-weight: 700;
-            color: #059669;
-            font-size: 1.1rem;
-        }
-
-        .designation-cell {
-            color: #64748b;
-        }
-
-        .action-cell {
-            text-align: right;
-        }
-
-        .view-btn {
-            background: #1e40af;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .view-btn:hover {
-            background: #1e3a8a;
-            transform: translateY(-1px);
-        }
-
-        /* Empty State */
-        .empty-state {
-            background: #ffffff;
-            padding: 60px 40px;
-            text-align: center;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-        }
-
-        .empty-icon {
-            font-size: 4rem;
-            color: #cbd5e1;
-            margin-bottom: 20px;
-        }
-
-        .empty-state h3 {
-            font-size: 1.5rem;
-            color: #475569;
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
-
-        .empty-state p {
-            color: #64748b;
-            font-size: 1rem;
-            margin-bottom: 0;
-        }
-
-        /* Status Badges */
-        .status-badge {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .status-processed {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .status-pending {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .slip-container {
-                padding: 20px 15px;
-            }
-            
-            .slip-header {
-                padding: 20px;
-            }
-            
-            .slip-header h1 {
-                font-size: 1.6rem;
-            }
-            
-            .stats-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .salary-table {
-                display: block;
-                overflow-x: auto;
-            }
-            
-            .table-header {
-                padding: 15px 20px;
+    <!-- Optional: Tailwind Config (Custom Colors, etc.) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1D4ED8', // blue-600
+                        secondary: '#10B981', // green-500
+                    }
+                }
             }
         }
-
-        /* Print Styles */
-        @media print {
-            body {
-                background: white;
-            }
-            
-            .slip-header {
-                box-shadow: none;
-                border: 1px solid #e2e8f0;
-            }
-            
-            .salary-table-container {
-                box-shadow: none;
-                border: 1px solid #e2e8f0;
-            }
-        }
-    </style>
+    </script>
 </head>
-<body>
-    <div class="slip-container">
-        <!-- Header -->
-        <div class="slip-header">
-            <h1>
-                <i class="fas fa-file-invoice-dollar"></i>
-                Salary Slips
-            </h1>
-            <p>Access your monthly salary information and download pay slips</p>
-        </div>
 
-        <!-- Quick Stats -->
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-file-alt"></i>
-                </div>
-                <div class="stat-number">{{ $salarySlips->count() }}</div>
-                <div class="stat-label">Total Slips</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-calendar-alt"></i>
-                </div>
-                <div class="stat-number">{{ date('Y') }}</div>
-                <div class="stat-label">Current Year</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-building"></i>
-                </div>
-                <div class="stat-label">Ocentra Group</div>
-            </div>
-        </div>
+@extends('employeeheader')
 
-        <!-- Salary Slips Table -->
-        @if($salarySlips->isEmpty())
-            <div class="empty-state">
-                <div class="empty-icon">
-                    <i class="fas fa-file-invoice"></i>
-                </div>
-                <h3>No Salary Slips Available</h3>
-                <p>Your salary slips will appear here once they are processed by the HR department.</p>
-            </div>
-        @else
-            <div class="salary-table-container">
-                <div class="table-header">
-                    <h2>Monthly Salary Records</h2>
-                </div>
-                <table class="salary-table">
-                    <thead>
-                        <tr>
-                            <th>Pay Period</th>
-                            <th>Employee ID</th>
-                            <th>Designation</th>
-                            <th>Department</th>
-                            <th>Net Salary</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($salarySlips as $slip)
-                        <tr>
-                            <td class="month-cell">
-                                <i class="fas fa-calendar text-blue-600 mr-2"></i>
-                                {{ \Carbon\Carbon::parse($slip->month)->format('F Y') }}
-                            </td>
-                            <td>
-                                <strong>{{ $slip->employee_id }}</strong>
-                            </td>
-                            <td class="designation-cell">
-                                {{ $slip->designation }}
-                            </td>
-                            <td>
-                                {{ $slip->department }}
-                            </td>
-                            <td class="salary-amount">
-                                PKR {{ number_format($slip->net_salary, 2) }}
-                            </td>
-                            <td>
-                                <span class="status-badge status-processed">
-                                    <i class="fas fa-check-circle"></i>
-                                    Processed
-                                </span>
-                            </td>
-                            <td class="action-cell">
-                                <a href="{{ route('salary-slips.show', $slip->id) }}" class="view-btn">
-                                    <i class="fas fa-eye"></i>
-                                    View
-                                </a>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @endif
+@section('title', 'Salary Slips')
+
+@section('content')
+<div class="layout w-full min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 lg:px-10 py-10">
+
+  <!-- Page Header -->
+  <div class="w-full max-w-7xl mb-8 text-center sm:text-left">
+    <h1 class="text-3xl font-bold text-gray-800 flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-2">
+      <i class="fas fa-file-invoice text-blue-600"></i>
+      <span>Salary Slips</span>
+    </h1>
+    <p class="text-gray-600 mt-2 text-sm sm:text-base">View your monthly salary records and download slips.</p>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="w-full max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+    <div class="bg-white rounded-xl shadow p-6 text-center border-l-4 border-blue-500 hover:shadow-lg transition">
+      <div class="text-blue-700 text-3xl mb-2"><i class="fas fa-file-alt"></i></div>
+      <div class="text-2xl font-bold text-gray-800">{{ $salarySlips->count() }}</div>
+      <div class="text-gray-500 text-sm">Total Slips</div>
     </div>
 
-    <script>
-        // Add professional interactions
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add smooth hover effects
-            const tableRows = document.querySelectorAll('.salary-table tr');
-            
-            tableRows.forEach(row => {
-                row.addEventListener('mouseenter', function() {
-                    this.style.transition = 'all 0.2s ease';
-                });
-            });
+    <div class="bg-white rounded-xl shadow p-6 text-center border-l-4 border-green-500 hover:shadow-lg transition">
+      <div class="text-green-700 text-3xl mb-2"><i class="fas fa-calendar-alt"></i></div>
+      <div class="text-2xl font-bold text-gray-800">{{ date('Y') }}</div>
+      <div class="text-gray-500 text-sm">Current Year</div>
+    </div>
 
-            // Print functionality
-            const printButtons = document.querySelectorAll('.print-btn');
-            printButtons.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    window.print();
-                });
-            });
-        });
-    </script>
-</body>
-</html>
+    <div class="bg-white rounded-xl shadow p-6 text-center border-l-4 border-purple-500 hover:shadow-lg transition">
+      <div class="text-purple-700 text-3xl mb-2"><i class="fas fa-building"></i></div>
+      <div class="text-xl font-bold text-gray-800">syergyflow </div>
+      <div class="text-gray-500 text-sm">Your Organization</div>
+    </div>
+  </div>
+
+  <!-- Salary Table -->
+  <div class="w-full max-w-7xl">
+    @if($salarySlips->isEmpty())
+      <div class="bg-white rounded-xl shadow p-10 text-center">
+        <i class="fas fa-file-invoice text-5xl text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-semibold text-gray-700 mb-2">No Salary Slips Available</h3>
+        <p class="text-gray-500">Your salary slips will appear here once processed.</p>
+      </div>
+    @else
+      <div class="bg-white rounded-xl shadow overflow-hidden salary-table">
+        <div class="border-b border-gray-200 px-6 py-4 bg-gray-50 flex justify-between items-center flex-wrap gap-2">
+          <h2 class="text-lg font-semibold text-gray-700">Monthly Salary Records</h2>
+          <span class="text-sm text-gray-500">Updated {{ now()->format('F d, Y') }}</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200 text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Pay Period</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Employee ID</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Employee Name</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Designation</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Department</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Net Salary</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Action</th>
+              </tr>
+            </thead>
+
+            <tbody class="bg-white divide-y divide-gray-200">
+              @foreach($salarySlips as $slip)
+              <tr class="hover:bg-blue-50 transition-colors duration-150">
+                <td class="px-6 py-4 whitespace-nowrap flex items-center" data-label="Pay Period">
+                  <i class="fas fa-calendar text-blue-600 mr-2"></i>
+                  <span class="font-medium text-gray-900">{{ \Carbon\Carbon::parse($slip->month)->format('F Y') }}</span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap" data-label="Employee ID">
+                  <span class="font-semibold text-gray-900">{{ $slip->employee_id }}</span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap" data-label="Employee Name">
+                  <span class="text-gray-900 font-medium">{{ $slip->employee_name }}</span>
+                </td>
+                <td class="px-6 py-4 text-gray-600" data-label="Designation">{{ $slip->designation ?? '-' }}</td>
+                <td class="px-6 py-4 text-gray-600" data-label="Department">{{ $slip->department ?? '-' }}</td>
+                <td class="px-6 py-4 text-green-600 font-semibold" data-label="Net Salary">
+                  PKR {{ number_format($slip->net_salary, 2) }}
+                </td>
+                <td class="px-6 py-4" data-label="Status">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <i class="fas fa-check-circle mr-1"></i>Processed
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right" data-label="Action">
+                  <a href="{{ route('salary-slips.show', $slip->id) }}" class="inline-flex items-center bg-blue-600 text-white px-4 py-2 rounded-md text-xs font-medium hover:bg-blue-700 transition">
+                    <i class="fas fa-eye mr-2"></i>View
+                  </a>
+                </td>
+              </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+    @endif
+  </div>
+</div>
+@endsection

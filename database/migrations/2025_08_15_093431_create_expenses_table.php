@@ -6,44 +6,48 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
-        Schema::create('expenses', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('employee_id')->constrained()->cascadeOnDelete();
+       Schema::create('expenses', function (Blueprint $table) {
+    $table->id();
 
-            $table->string('division_code');             // OES, OG, AT, OT, OTR
-            $table->string('tracking_number');           // e.g. OES001
-            $table->date('date');
+    $table->foreignId('employee_id')
+          ->nullable()        
+          ->constrained()
+          ->nullOnDelete(); // prevents deletion of expenses
 
-            $table->string('approved_by')->nullable();
+    $table->string('division_code');             // OES, OG, AT, OT, OTR
+    $table->string('tracking_number');           // e.g. OES001
+    $table->date('date');
 
-            // Project & Client Info
-            $table->string('project_name');
-            $table->string('client_name')->nullable();
-            $table->unsignedBigInteger('po_id')->nullable();
-            $table->string('po_number')->nullable();
+    $table->string('approved_by')->nullable();
 
-            // Expense Categories
-            $table->string('expense_category');              // Office_Expense | Project_Expense | Personal_Expense
-            $table->string('expense_subcategory')->nullable();
-            $table->string('expense_nested_subcategory')->nullable();
+    // Project & Client Info
+    $table->string('project_name');
+    $table->string('client_name')->nullable();
+    $table->unsignedBigInteger('po_id')->nullable();
+    $table->string('po_number')->nullable();
 
-            // Financials
-            $table->decimal('amount', 15, 2);
-            $table->enum('bill_status', ['Available','Not Available','Pending']);
-            $table->enum('mode_of_payment', ['Cash','Cheque','Online']);
+    // Expense Categories
+    $table->string('expense_category');              // Office_Expense | Project_Expense | Personal_Expense
+    $table->string('expense_subcategory')->nullable();
+    $table->string('expense_nested_subcategory')->nullable();
 
-            // Paid By
-            $table->string('paid_by');
-            $table->string('paid_by_other')->nullable();
+    // Financials
+    $table->decimal('amount', 15, 2);
+    $table->enum('bill_status', ['Available','Not Available','Pending']);
+    $table->enum('mode_of_payment', ['Cash','Cheque','Online']);
 
-            // Expense Status
+    // Paid By
+    $table->string('paid_by');
+    $table->string('paid_by_other')->nullable();
 
-            $table->text('comment')->nullable();
-            $table->timestamps();
+    // Expense Status
+    $table->text('comment')->nullable();
+    $table->timestamps();
 
-            $table->index(['division_code','tracking_number']);
-        });
+    $table->index(['division_code','tracking_number']);
+});
     }
+
     public function down(): void {
         Schema::dropIfExists('expenses');
     }

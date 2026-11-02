@@ -62,12 +62,12 @@
                                 <a href="{{ $rejectUrl }}" style="background:#f44336; color:#fff; padding:12px 25px; text-decoration:none; border-radius:5px;">Reject</a>
                             </div>
 
-                            <p style="margin-top:30px; color:#777; font-size:14px;">Thank you,<br>Ocentra Group Expense System</p>
+                            <p style="margin-top:30px; color:#777; font-size:14px;">Thank you,<br>syergyflow  Expense System</p>
                         </td>
                     </tr>
                     <tr>
                         <td style="background:#f1f1f1; text-align:center; padding:15px; font-size:12px; color:#555;">
-                            &copy; {{ date('Y') }} Ocentra Group - Expense Management System
+                            &copy; {{ date('Y') }} syergyflow  - Expense Management System
                         </td>
                     </tr>
                 </table>

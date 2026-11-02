@@ -1,18 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Invoice History - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            background: #f8fafc;
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .dashboard-container {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>synergyflow</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  /* ===============================
+     ROOT VARIABLES
+  =============================== */
+  :root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --accent-color: #e74c3c;
+    --light-bg: #f8f9fa;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* ===============================
+     BASE RESET
+  =============================== */
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, system-ui, -apple-system, sans-serif;
+    color: var(--secondary-color);
+  }
+
+  /* ===============================
+     LAYOUT STRUCTURE
+  =============================== */
+  .layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Header (fixed top) */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 40;
+    background: transparent;
+  }
+
+  /* Main wrapper below header */
+  .content-wrapper {
+    display: flex;
+    margin-top: 64px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ===============================
+     SIDEBAR (LEFT)
+  =============================== */
+  @media (max-width: 1024px) {
+    .sidebar {
+      position: fixed;
+      left: -260px;
+      top: 64px;
+      z-index: 50;
+      height: calc(100vh - 64px);
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .mobile-menu-toggle {
+      display: block;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 40;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+  }
+
+  /* ===============================
+     RIGHT PROFILE (STICKY SIDEBAR)
+  =============================== */
+  .right-profile {
+    display: none;
+  }
+  /* ===============================
+    main content area
+  =============================== */
+    .dashboard-container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 2rem 1rem;
@@ -42,7 +134,12 @@
             align-items: center;
             gap: 0.75rem;
         }
-        
+        @media screen and (max-width:500px){
+              .page-title {
+            font-size: 18px;
+           
+        }
+        }
         .page-subtitle {
             color: #64748b;
             font-size: 1.1rem;
@@ -284,15 +381,58 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+  /* ===============================
+     ANIMATIONS / ACCESSIBILITY
+  =============================== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0;
+  }
+
+  /* ===============================
+     RESPONSIVE FIXES
+  =============================== */
+  @media (max-width: 1024px) {
+    .sidebar {
+      left: -260px;
+      position: fixed;
+      top: 64px;
+      height: calc(100vh - 64px);
+    }
+    .sidebar.active { left: 0; }
+    .sidebar-overlay.active { display: block; }
+  }
+
+  @media (max-width: 640px) {
+    .sidebar { width: 220px; left: -220px; }
+    .sidebar.active { left: 0; }
+  }
+</style>
+
 </head>
 <body>
-    <div class="dashboard-container">
-        <!-- Back Button -->
-        <a href="{{ url()->previous() }}" class="back-btn">
-            <i class="fas fa-arrow-left"></i>
-            Back to Dashboard
-        </a>
+    @extends('employeeheader')
+
+@section('title', 'Employee Dashboard - syergyflow ')
+
+@section('content')
+
+<div class="layout">
+
+
+      
+      <main class="flex-1 ">
+        <!-- Add your page content here -->
+          <div class="dashboard-container">
+      
 
         <!-- Header -->
         <div class="header-card">
@@ -402,5 +542,37 @@
         `;
         document.head.appendChild(style);
     </script>
+      </main>
+
+     
+    </div>
+
+  
+
+  <!-- Sidebar Toggle Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.querySelector('.mobile-menu-toggle');
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.querySelector('.sidebar-overlay');
+
+      function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+      }
+
+      menuToggle.addEventListener('click', toggleSidebar);
+      overlay.addEventListener('click', toggleSidebar);
+    });
+  </script>
+    
+
+@endsection
+  
 </body>
 </html>
+
+
+
+

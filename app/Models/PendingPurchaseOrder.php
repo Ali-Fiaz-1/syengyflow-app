@@ -18,6 +18,7 @@ class PendingPurchaseOrder extends Model
         'user_email',
         'description',
         'amount',
+        'is_anomalous',
         'po_date',
         'expected_delivery_date',
         'notes',

@@ -18,54 +18,13 @@
         }
           body {
             font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
+           
         }
     </style>
 </head>
 <body>
-      <header class="bg-white shadow-sm z-10">
-            <div class="flex items-center justify-between px-6 py-4">
-                <!-- Mobile menu button -->
-                <button id="open-mobile-sidebar" class="md:hidden text-gray-500 hover:text-gray-700">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                
-                <!-- Page title -->
-                <h1 class="text-2xl font-bold text-gray-800">Company Policies</h1>
-                
-                <!-- Right side: Notification and User dropdown -->
-                <div class="flex items-center space-x-4">
-                
-                    
-                    <!-- User dropdown -->
-                    <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" id="user-menu-button" class="flex items-center text-sm rounded-full focus:outline-none">
-                            <span class="ml-2 text-gray-700 font-medium hidden md:block">{{ Auth::user()->name }}</span>
-                            <i class="fas fa-chevron-down ml-1 text-gray-500 text-xs"></i>
-                        </button>
-                        
-                        <!-- Dropdown menu -->
-                        <div x-show="open" @click.away="open = false" id="user-menu" class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-50">
-                            <div class="py-1">
-                                <a href="{{ route('employee.details.form') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                    <i class="fas fa-user mr-2"></i>Your Profile
-                                </a>
-                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                    <i class="fas fa-cog mr-2"></i>Settings
-                                </a>
-                                <div class="border-t border-gray-100"></div>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                        <i class="fas fa-sign-out-alt mr-2"></i>Sign out
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
+
+    
 <div class="employee-form-portal">
     
 
@@ -74,9 +33,7 @@
         <div class="form-card">
             <!-- Form Header -->
             <div class="form-header">
-                <div class="company-logo">
-                    <img src="https://via.placeholder.com/180x60?text=Ocentra+Group" alt="Ocentra Group Logo">
-                </div>
+
                 <h1>Employee Details Form</h1>
                 <p class="form-subtitle">Complete your profile in 3 simple steps</p>
             </div>
@@ -119,18 +76,30 @@
                                 <label for="employee_name">Employee Name <span class="required">*</span></label>
                                 <input id="employee_name" type="text" class="form-control" name="employee_name" required>
                             </div>
+<div class="form-group">
+    <label for="date_of_birth">Date of Birth <span class="required">*</span></label>
+    <input id="date_of_birth" type="date" class="form-control" name="date_of_birth" required>
+</div>
+
+<div class="form-group">
+    <label for="current_location">Current Location <span class="required">*</span></label>
+    <input id="current_location" type="text" class="form-control" name="current_location" placeholder="e.g., Lahore, Pakistan" required>
+</div>
+
+<div class="form-group">
+    <label for="permanent_location">Permanent Location <span class="required">*</span></label>
+    <input id="permanent_location" type="text" class="form-control" name="permanent_location" placeholder="e.g., Faisalabad, Pakistan" required>
+</div>
 
                             <div class="form-group">
                                 <label for="department">Department <span class="required">*</span></label>
-                                <select id="department" class="form-control" name="department" required>
-                                    <option value="">Select Department</option>
-                                    <option value="Human Resources">Human Resources</option>
-                                    <option value="Finance">Finance</option>
-                                    <option value="IT">Information Technology</option>
-                                    <option value="Operations">Operations</option>
-                                    <option value="Marketing">Marketing</option>
-                                    <option value="Sales">Sales</option>
-                                </select>
+                               <select id="department" class="form-control" name="department" required>
+    <option value="">Select Department</option>
+    @foreach ($departments as $key => $name)
+        <option value="{{ $key }}">{{ $name }}</option>
+    @endforeach
+</select>
+
                             </div>
 
                             <div class="form-group">
@@ -171,11 +140,12 @@
                                 <label for="cell_number">Cell Number <span class="required">*</span></label>
                                 <input id="cell_number" type="tel" class="form-control" name="cell_number" placeholder="03001234567" required>
                             </div>
-                        </div>
-
-                        <div class="step-actions">
+                            <div class="step-actions">
                             <button type="button" class="btn-next" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
                         </div>
+                        </div>
+
+                        
                     </div>
 
                     <!-- Step 2: Emergency Contact Information -->
@@ -224,12 +194,13 @@
                                 <label for="emergency_cell_number">Emergency Cell Number <span class="required">*</span></label>
                                 <input id="emergency_cell_number" type="tel" class="form-control" name="emergency_cell_number" placeholder="03001234567" required>
                             </div>
-                        </div>
-
-                        <div class="step-actions">
+                            <div class="step-actions">
                             <button type="button" class="btn-prev" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Previous</button>
                             <button type="button" class="btn-next" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
                         </div>
+                        </div>
+
+                        
                     </div>
 
                     <!-- Step 3: Bank Information -->
@@ -294,6 +265,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- JavaScript for Interactive Elements -->
 <script>
@@ -403,6 +375,7 @@ body {
     color: var(--text);
     transition: background 0.3s ease;
     line-height: 1.6;
+    padding:0;
 }
 
 .employee-form-portal {
@@ -412,7 +385,7 @@ body {
     justify-content: center;
     position: relative;
     overflow: hidden;
-    padding: 2rem 0;
+
 }
 
 /* Animated Gradient Background */
@@ -438,19 +411,13 @@ body {
 
 /* Form Container */
 .form-container {
-    width: 90%;
-    max-width: 1000px;
+    margin-top:100px;
+    border-radius:20px;
+    width: 70%;
+   
 }
 
-.form-card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
+
 
 /* Form Header */
 .form-header {
@@ -460,10 +427,7 @@ body {
     color: white;
 }
 
-.company-logo img {
-    max-width: 180px;
-    margin-bottom: 1rem;
-}
+
 
 .form-header h1 {
     font-size: 2rem;
@@ -546,10 +510,7 @@ body {
     font-weight: 600;
 }
 
-/* Form Body */
-.form-body {
-    padding: 2rem;
-}
+
 
 .form-step {
     display: none;
@@ -618,6 +579,7 @@ body {
     margin-bottom: 0.5rem;
     font-weight: 500;
     color: var(--text);
+    text-align: start;
 }
 
 .required {
@@ -731,6 +693,7 @@ select.form-control {
 .btn-next {
     background: var(--primary);
     color: white;
+    margin:10px;
 }
 
 .btn-next:hover {
@@ -795,9 +758,7 @@ select.form-control {
         padding: 1.5rem;
     }
     
-    .form-body {
-        padding: 1.5rem;
-    }
+    
     
     .form-row {
         flex-direction: column;
@@ -855,3 +816,5 @@ select.form-control {
 </style>
 </body>
 </html>
+
+

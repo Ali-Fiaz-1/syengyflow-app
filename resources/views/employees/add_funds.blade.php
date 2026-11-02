@@ -1,3 +1,8 @@
+@extends('dashboard-sidebar')
+
+@section('title', 'Employee Dashboard - syergyflow ')
+
+@section('content')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,11 +33,7 @@
             min-height: 100vh;
         }
 
-        .dashboard-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
+     
 
         /* Header Styles */
         .dashboard-header {
@@ -532,6 +533,7 @@
                                 <th>Balance Before</th>
                                 <th>Balance After</th>
                                 <th>Notes</th>
+                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -559,6 +561,35 @@
                                             <span style="color: var(--text-light); font-style: italic;">No note</span>
                                         @endif
                                     </td>
+                                    <td class="action-cell space-x-2">
+    <!-- Edit Employee -->
+    
+
+   
+
+  <!-- Edit & Delete Funds (if employee has funds) -->
+@if($employee->fundAllocations->count() > 0)
+    @foreach($employee->fundAllocations as $fund)
+        <div class="d-flex gap-2 mt-1">
+            <!-- Edit button -->
+            <a href="{{ route('employees.funds.edit', $fund) }}" class="btn btn-sm btn-success">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+
+            <!-- Delete button -->
+            <form action="{{ route('employees.funds.delete', $fund) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this fund?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-sm btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </form>
+        </div>
+    @endforeach
+@endif
+
+</td>
+
                                 </tr>
                             @endforeach
                         </tbody>
@@ -609,3 +640,5 @@
     </script>
 </body>
 </html>
+
+@endsection

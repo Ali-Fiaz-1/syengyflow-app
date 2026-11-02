@@ -1,262 +1,213 @@
-@extends('layouts.app')
 
-@section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header">{{ __('Create Salary Slip') }}</div>
+<div class="max-w-7xl mx-auto px-6 py-10">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-10">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-2">
+                <i class="fas fa-file-invoice-dollar text-blue-600"></i>
+                Create Salary Slip
+            </h1>
+            <p class="text-gray-500 mt-1">Generate a detailed salary slip for your employee with auto-calculated deductions and allowances.</p>
+        </div>
+        <a href="{{ route('salary-slips.index') }}"
+           class="inline-flex items-center bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-5 py-2.5 rounded-xl font-semibold shadow-lg transition">
+            <i class="fas fa-arrow-left mr-2"></i> Back
+        </a>
+    </div>
 
-                <div class="card-body">
-                    <a href="{{ route('salary-slips.index') }}" class="btn btn-success mb-3">Back</a>
+    <!-- Form -->
+    <form action="{{ route('salary-slips.store') }}" method="POST"
+          class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200 space-y-10">
+        @csrf
 
-                    <form action="{{ route('salary-slips.store') }}" method="POST">
-                        @csrf
-                        
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h4>Employee Details</h4>
-                                <div class="form-group">
-                                    <label for="user_id">Employee</label>
-                                    <select name="user_id" id="user_id" class="form-control" required>
-                                        <option value="">Select Employee</option>
-                                        @foreach($users as $user)
-                                            <option value="{{ $user->id }}" data-designation="{{ $user->designation }}" data-department="{{ $user->department }}" data-employee-id="{{ $user->employee_id }}">
-                                                {{ $user->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="employee_name">Employee Name</label>
-                                    <input type="text" name="employee_name" id="employee_name" class="form-control" >
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="employee_id">Employee ID</label>
-                                    <input type="text" name="employee_id" id="employee_id" class="form-control" >
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="designation">Designation</label>
-                                    <input type="text" name="designation" id="designation" class="form-control" >
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="department">Department</label>
-                                    <input type="text" name="department" id="department" class="form-control" >
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="month">Month</label>
-                                    <input type="month" name="month" id="month" class="form-control" required>
-                                </div>
-                            </div>
-                        </div>
+        <!-- Employee Info -->
+        <div class="space-y-6">
+            <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 flex items-center gap-2">
+                <i class="fas fa-user-tie text-blue-600"></i> Employee Details
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Select Employee</label>
+                    <select name="user_id" id="user_id"
+                            class="w-full border-gray-300 rounded-xl shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1">
+                        <option value="">Choose...</option>
+                        @foreach($users as $user)
+                            <option value="{{ $user->id }}">{{ $user->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Month</label>
+                    <input type="month" name="month" id="month"
+                           class="w-full border-gray-300 rounded-xl shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1" required>
+                </div>
+            </div>
 
-                        <hr>
-                        
-                        <h4>Earnings</h4>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="basic_salary">Basic Salary (A)</label>
-                                    <input type="number" step="0.01" name="basic_salary" id="basic_salary" class="form-control" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="house_rent_allowance">House Rent Allowance (HRA)</label>
-                                    <input type="number" step="0.01" name="house_rent_allowance" id="house_rent_allowance" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="transport_allowance">Transport Allowance</label>
-                                    <input type="number" step="0.01" name="transport_allowance" id="transport_allowance" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="conveyance_allowance">Conveyance Allowance</label>
-                                    <input type="number" step="0.01" name="conveyance_allowance" id="conveyance_allowance" class="form-control" value="0">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="mobile_allowance">Mobile Allowance</label>
-                                    <input type="number" step="0.01" name="mobile_allowance" id="mobile_allowance" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="sales_allowance">Sales Allowance</label>
-                                    <input type="number" step="0.01" name="sales_allowance" id="sales_allowance" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="other_allowance">Other Allowance</label>
-                                    <input type="number" step="0.01" name="other_allowance" id="other_allowance" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="total_allowances">Total Allowances</label>
-                                    <input type="number" step="0.01" name="total_allowances" id="total_allowances" class="form-control" readonly>
-                                </div>
-                            </div>
-                        </div>
+            <!-- Fetched Details -->
+            <div class="grid md:grid-cols-4 gap-4 mt-4">
+               <input id="employee_id" name="employee_id" placeholder="Employee ID" readonly class="readonly-input">
+<input id="employee_name" name="employee_name" placeholder="Employee Name" readonly class="readonly-input">
+<input id="employee_division" name="division" placeholder="Division" readonly class="readonly-input">
+<input id="employee_department" name="department" placeholder="Department" readonly class="readonly-input">
 
-                        <hr>
-                        
-                        <h4>Deductions</h4>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="late_attendance_fine">Late Attendance Fine</label>
-                                    <input type="number" step="0.01" name="late_attendance_fine" id="late_attendance_fine" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="extra_leave_fine">Extra Leave Fine</label>
-                                    <input type="number" step="0.01" name="extra_leave_fine" id="extra_leave_fine" class="form-control" value="0">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="advance_payment_deduction">Advance Payment Deduction</label>
-                                    <input type="number" step="0.01" name="advance_payment_deduction" id="advance_payment_deduction" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="total_deductions">Total Deductions</label>
-                                    <input type="number" step="0.01" name="total_deductions" id="total_deductions" class="form-control" readonly>
-                                </div>
-                            </div>
-                        </div>
+            </div>
 
-                        <hr>
-                        
-                        <h4>Reimbursements</h4>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="medical_reimbursement">Medical Reimbursement</label>
-                                    <input type="number" step="0.01" name="medical_reimbursement" id="medical_reimbursement" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="food_reimbursement">Food Reimbursement</label>
-                                    <input type="number" step="0.01" name="food_reimbursement" id="food_reimbursement" class="form-control" value="0">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="telephone_reimbursement">Telephone Reimbursement</label>
-                                    <input type="number" step="0.01" name="telephone_reimbursement" id="telephone_reimbursement" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="other_reimbursement">Other Reimbursement</label>
-                                    <input type="number" step="0.01" name="other_reimbursement" id="other_reimbursement" class="form-control" value="0">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="total_reimbursements">Total Reimbursements</label>
-                                    <input type="number" step="0.01" name="total_reimbursements" id="total_reimbursements" class="form-control" readonly>
-                                </div>
-                            </div>
-                        </div>
+            <div class="grid md:grid-cols-4 gap-4 mt-2">
+                <input id="employee_salary" name="basic_salary" placeholder="Basic Salary" readonly class="readonly-input">
+                <input id="salary_deduction" name="salary_deduction" placeholder="Deduction (Auto)" readonly class="readonly-input">
+                <input id="final_salary" name="net_salary" placeholder="Final Salary (Auto)" readonly class="readonly-input">
+                <input id="attendance_percentage" name="attendance_percentage" placeholder="Attendance %" readonly class="readonly-input">
+            </div>
+        </div>
 
-                        <hr>
-                        
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="gross_salary">Gross Salary</label>
-                                    <input type="number" step="0.01" name="gross_salary" id="gross_salary" class="form-control" readonly>
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="net_salary">Net Salary</label>
-                                    <input type="number" step="0.01" name="net_salary" id="net_salary" class="form-control" readonly>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">Submit</button>
-                    </form>
+        <!-- Earnings -->
+        <div>
+            <h2 class="section-title"><i class="fas fa-wallet text-green-600"></i> Earnings</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                @foreach(['house_rent_allowance' => 'House Rent Allowance', 'transport_allowance' => 'Transport Allowance', 'conveyance_allowance' => 'Conveyance Allowance', 'mobile_allowance' => 'Mobile Allowance', 'sales_allowance' => 'Sales Allowance', 'other_allowance' => 'Other Allowance'] as $id => $label)
+                    <div>
+                        <label class="text-sm font-medium text-gray-700">{{ $label }}</label>
+                        <input type="number" step="0.01" name="{{ $id }}" id="{{ $id }}" value="0" class="input-field">
+                    </div>
+                @endforeach
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Total Allowances</label>
+                    <input type="number" id="total_allowances" name="total_allowances" readonly class="readonly-input bg-blue-50 text-blue-700 font-semibold">
                 </div>
             </div>
         </div>
-    </div>
+
+        <!-- Deductions -->
+        <div>
+            <h2 class="section-title"><i class="fas fa-minus-circle text-red-600"></i> Deductions</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Advance Payment Deduction</label>
+                    <input type="number" step="0.01" name="advance_payment_deduction" id="advance_payment_deduction" value="0" class="input-field">
+                </div>
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Total Deductions</label>
+                    <input type="number" id="total_deductions" name="total_deductions" readonly class="readonly-input bg-red-50 text-red-700 font-semibold">
+                </div>
+            </div>
+        </div>
+
+        <!-- Reimbursements -->
+        <div>
+            <h2 class="section-title"><i class="fas fa-hand-holding-usd text-teal-600"></i> Reimbursements</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                @foreach(['medical_reimbursement' => 'Medical', 'food_reimbursement' => 'Food', 'telephone_reimbursement' => 'Telephone', 'other_reimbursement' => 'Other'] as $id => $label)
+                    <div>
+                        <label class="text-sm font-medium text-gray-700">{{ $label }} Reimbursement</label>
+                        <input type="number" step="0.01" name="{{ $id }}" id="{{ $id }}" value="0" class="input-field">
+                    </div>
+                @endforeach
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Total Reimbursements</label>
+                    <input type="number" id="total_reimbursements" name="total_reimbursements" readonly class="readonly-input bg-teal-50 text-teal-700 font-semibold">
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Summary -->
+        <div>
+            <h2 class="section-title"><i class="fas fa-calculator text-purple-600"></i> Final Summary</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Gross Salary</label>
+                    <input type="number" id="gross_salary" name="gross_salary" readonly class="readonly-input font-semibold">
+                </div>
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Net Salary</label>
+                    <input type="number" id="net_salary" name="net_salary" readonly class="readonly-input bg-green-50 text-green-700 font-bold">
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-6 border-t text-right">
+            <button type="submit"
+                    class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition transform hover:scale-[1.02]">
+                <i class="fas fa-save mr-2"></i> Generate Salary Slip
+            </button>
+        </div>
+    </form>
 </div>
+
+<style>
+    .input-field {
+        @apply w-full border-gray-300 rounded-xl shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1;
+    }
+    .readonly-input {
+        @apply w-full border-gray-300 bg-gray-100 rounded-xl shadow-sm text-gray-700 focus:outline-none cursor-not-allowed mt-1;
+    }
+    .section-title {
+        @apply text-xl font-semibold text-gray-800 mb-4 border-b pb-2 flex items-center gap-2;
+    }
+</style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Get all input fields that affect calculations
-    const inputs = [
-        'basic_salary', 'house_rent_allowance', 'transport_allowance', 
-        'conveyance_allowance', 'mobile_allowance', 'sales_allowance', 
-        'other_allowance', 'late_attendance_fine', 'extra_leave_fine', 
-        'advance_payment_deduction', 'medical_reimbursement', 
-        'food_reimbursement', 'telephone_reimbursement', 'other_reimbursement'
+    const fields = [
+        'house_rent_allowance', 'transport_allowance', 'conveyance_allowance',
+        'mobile_allowance', 'sales_allowance', 'other_allowance',
+        'advance_payment_deduction',
+        'medical_reimbursement', 'food_reimbursement', 'telephone_reimbursement', 'other_reimbursement'
     ];
-    
-    // Add event listeners to all relevant inputs
-    inputs.forEach(id => {
-        document.getElementById(id).addEventListener('input', calculateSalary);
+
+    fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calculateSalary);
     });
-    
-    // Add event listener for employee selection
+
     document.getElementById('user_id').addEventListener('change', function() {
-        const selectedOption = this.options[this.selectedIndex];
-        document.getElementById('employee_name').value = selectedOption.text;
-        document.getElementById('designation').value = selectedOption.getAttribute('data-designation');
-        document.getElementById('department').value = selectedOption.getAttribute('data-department');
-        document.getElementById('employee_id').value = selectedOption.getAttribute('data-employee-id');
+        const userId = this.value;
+        if (!userId) return;
+        fetch(`/get-attendance/${userId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) { alert(data.error); clearInputs(); return; }
+                document.getElementById('employee_id').value = data.employee_id || '';
+                document.getElementById('employee_name').value = data.employee_name || '';
+                document.getElementById('employee_division').value = data.division || '';
+                document.getElementById('employee_department').value = data.department || '';
+                document.getElementById('employee_salary').value = parseFloat(data.basic_salary || 0).toFixed(2);
+                document.getElementById('salary_deduction').value = parseFloat(data.salary_deduction || 0).toFixed(2);
+                document.getElementById('final_salary').value = parseFloat(data.final_salary || 0).toFixed(2);
+                document.getElementById('attendance_percentage').value = parseFloat(data.attendance_percentage || 0).toFixed(2);
+                calculateSalary();
+            });
     });
-    
+
     function calculateSalary() {
-        // Calculate total allowances
-        const basicSalary = parseFloat(document.getElementById('basic_salary').value) || 0;
-        const houseRent = parseFloat(document.getElementById('house_rent_allowance').value) || 0;
-        const transport = parseFloat(document.getElementById('transport_allowance').value) || 0;
-        const conveyance = parseFloat(document.getElementById('conveyance_allowance').value) || 0;
-        const mobile = parseFloat(document.getElementById('mobile_allowance').value) || 0;
-        const sales = parseFloat(document.getElementById('sales_allowance').value) || 0;
-        const otherAllowance = parseFloat(document.getElementById('other_allowance').value) || 0;
-        
-        const totalAllowances = houseRent + transport + conveyance + mobile + sales + otherAllowance;
-        document.getElementById('total_allowances').value = totalAllowances.toFixed(2);
-        
-        // Calculate total deductions
-        const lateFine = parseFloat(document.getElementById('late_attendance_fine').value) || 0;
-        const leaveFine = parseFloat(document.getElementById('extra_leave_fine').value) || 0;
-        const advanceDeduction = parseFloat(document.getElementById('advance_payment_deduction').value) || 0;
-        
-        const totalDeductions = lateFine + leaveFine + advanceDeduction;
+        const basic = parseFloat(document.getElementById('employee_salary').value) || 0;
+
+        const allowances = ['house_rent_allowance', 'transport_allowance', 'conveyance_allowance', 'mobile_allowance', 'sales_allowance', 'other_allowance']
+            .reduce((a, id) => a + (parseFloat(document.getElementById(id).value) || 0), 0);
+        document.getElementById('total_allowances').value = allowances.toFixed(2);
+
+        const manualDeductions = ['advance_payment_deduction']
+            .reduce((a, id) => a + (parseFloat(document.getElementById(id).value) || 0), 0);
+        const salaryDeduction = parseFloat(document.getElementById('salary_deduction').value) || 0;
+        const totalDeductions = manualDeductions + salaryDeduction;
         document.getElementById('total_deductions').value = totalDeductions.toFixed(2);
-        
-        // Calculate total reimbursements
-        const medical = parseFloat(document.getElementById('medical_reimbursement').value) || 0;
-        const food = parseFloat(document.getElementById('food_reimbursement').value) || 0;
-        const telephone = parseFloat(document.getElementById('telephone_reimbursement').value) || 0;
-        const otherReimbursement = parseFloat(document.getElementById('other_reimbursement').value) || 0;
-        
-        const totalReimbursements = medical + food + telephone + otherReimbursement;
-        document.getElementById('total_reimbursements').value = totalReimbursements.toFixed(2);
-        
-        // Calculate gross and net salary
-        const grossSalary = basicSalary + totalAllowances;
-        document.getElementById('gross_salary').value = grossSalary.toFixed(2);
-        
-        const netSalary = grossSalary - totalDeductions + totalReimbursements;
-        document.getElementById('net_salary').value = netSalary.toFixed(2);
+
+        const reimbursements = ['medical_reimbursement', 'food_reimbursement', 'telephone_reimbursement', 'other_reimbursement']
+            .reduce((a, id) => a + (parseFloat(document.getElementById(id).value) || 0), 0);
+        document.getElementById('total_reimbursements').value = reimbursements.toFixed(2);
+
+        const gross = basic + allowances;
+        const net = gross - totalDeductions + reimbursements;
+
+        document.getElementById('gross_salary').value = gross.toFixed(2);
+        document.getElementById('net_salary').value = net.toFixed(2);
+        document.getElementById('final_salary').value = net.toFixed(2);
+    }
+
+    function clearInputs() {
+        document.querySelectorAll('input[type="number"], input[type="text"]').forEach(i => {
+            if (!['user_id', '_token'].includes(i.id)) i.value = '';
+        });
     }
 });
 </script>
-@endsection

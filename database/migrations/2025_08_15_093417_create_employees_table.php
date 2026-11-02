@@ -10,7 +10,7 @@ return new class extends Migration {
             $table->id();
             $table->string('name');
             $table->string('employee_id')->unique();
-            $table->enum('department', ['OES','OG','AT','OT','OTR']);
+            $table->enum('department', ['OES','OTT','AT','OT','OTR']);
             $table->decimal('initial_balance', 15, 2)->default(0);   // “Total Rupees”
             $table->decimal('remaining_balance', 15, 2)->default(0); // auto calc
             $table->timestamps();

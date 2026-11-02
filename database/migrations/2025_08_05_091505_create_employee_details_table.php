@@ -13,14 +13,16 @@ return new class extends Migration
     {
         Schema::create('employee_details', function (Blueprint $table) {
     $table->id();
-    $table->unsignedBigInteger('user_id');
+    $table->unsignedBigInteger('user_id')->nullable();
     $table->string('employee_name');
     $table->string('department');
     $table->string('employee_image_path');
     $table->string('cnic_front_path');
     $table->string('cnic_back_path');
     $table->string('cell_number');
-    
+    $table->date('date_of_birth');
+$table->string('current_location');
+$table->string('permanent_location');
     // Emergency contact
     $table->string('emergency_contact_name');
     $table->string('emergency_relation');
@@ -36,7 +38,10 @@ return new class extends Migration
     
     $table->timestamps();
     
-    $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+$table->foreign('user_id')
+      ->references('id')
+      ->on('users')
+      ->nullOnDelete(); // sets user_id to null if user deleted
 });
     }
 

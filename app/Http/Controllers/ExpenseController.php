@@ -15,8 +15,26 @@ use App\Exports\ExpensesExport;
 use Maatwebsite\Excel\Facades\Excel;
 class ExpenseController extends Controller
 {
+    public function __construct()
+{
+    $this->middleware('permission:expense-list')->only(['index', 'show', ]);
+    $this->middleware('permission:expense-create')->only(['create', 'store','my']);
+    $this->middleware('permission:expense-edit')->only(['edit', 'update']);
+    $this->middleware('permission:expense-delete')->only(['destroy']);
+    $this->middleware('permission:expense-approve')->only(['approve']);
+    $this->middleware('permission:expense-reject')->only(['reject']);
+    $this->middleware('permission:expense-export')->only(['exportExcel', 'downloadPDF']);
+     $this->middleware('permission:expense-oes')->only(['oes']);
+    $this->middleware('permission:expense-ott')->only(['ott']);
+    $this->middleware('permission:expense-at')->only(['at']);
+    $this->middleware('permission:expense-ot')->only(['ot']);
+    $this->middleware('permission:expense-otr')->only(['otr']);
+
+}
+
 public function exportExcel($department, $project, Request $request)
 {
+    
     return Excel::download(
         new ExpensesExport(
             $department,
@@ -66,11 +84,11 @@ public function exportExcel($department, $project, Request $request)
 public function departments()
 {
     $divisionNames = [
-        'OES' => 'Ocentra Engineering Service',
-        'OG'  => 'Ocentra Group',
-        'AT'  => 'Abdullah Traders',
-        'OT'  => 'Ocentra Technologies',
-        'OTR' => 'Ocentra Training',
+        'OES' => 'Oya Engineering Service ',
+        'OTT'  => 'Oya Travel and Tourism',
+        'AT'  => 'Abdullah Traders ',
+        'OT'  => 'Oya Technologies ',
+        'OTR' => 'Oya Training ',
     ];
 
     $stats = [];
@@ -103,6 +121,59 @@ public function departments()
 
 
 
+
+ public function oes()
+    {
+        return $this->departmentStats('OES', 'Oya Engineering Service');
+    }
+
+    public function ott()
+    {
+        return $this->departmentStats('OTT', 'Oya Travel and Tourism');
+    }
+
+    public function at()
+    {
+        return $this->departmentStats('AT', 'Abdullah Traders');
+    }
+
+    public function otDepartment()
+{
+    return $this->departmentStats('OT', 'Oya Technologies');
+}
+
+
+ 
+    public function otr()
+    {
+        return $this->departmentStats('OTR', 'Oya Training');
+    }
+
+    // 🔧 Shared logic
+    private function departmentStats($code, $name)
+    {
+        $approved = Expense::where('division_code', $code)->get();
+      $pending = \App\Models\PendingExpense::all();
+
+
+        $rejectedCount  = $approved->where('status', 'rejected')->count();
+        $rejectedAmount = $approved->where('status', 'rejected')->sum('amount');
+
+        $stats = [
+            'code'          => $code,
+            'name'          => $name,
+            'totalExpenses' => $approved->count() + $pending->count() + $rejectedCount,
+            'approved'      => $approved->where('status', 'approved')->count(),
+            'pending'       => $pending->count(),
+            'rejected'      => $rejectedCount,
+            'totalAmount'   => $approved->sum('amount') + $pending->sum('amount') + $rejectedAmount,
+            'approvedAmount'=> $approved->where('status', 'approved')->sum('amount'),
+            'pendingAmount' => $pending->sum('amount'),
+            'rejectedAmount'=> $rejectedAmount,
+        ];
+
+        return view('expenses.departments.' . strtolower($code), compact('stats'));
+    }
     public function create()
     {
         $dept = session('verified_department');
@@ -116,11 +187,11 @@ public function departments()
         $verifiedEmployee = Employee::with('teamLead')->findOrFail($vid);
 
         $divisionNames = [
-            'OES'=>'Ocentra Engineering Service',
-            'OG'=>'Ocentra Group',
-            'AT'=>'Abdullah Traders',
-            'OT'=>'Ocentra Technologies',
-            'OTR'=>'Ocentra Training',
+            'OES' => 'Oya Engineering Service ',
+        'OTT'  => 'Oya Travel and Tourism',
+        'AT'  => 'Abdullah Traders ',
+        'OT'  => 'Oya Technologies ',
+        'OTR' => 'Oya Training ',
         ];
         
         return view('expenses.create', compact('employees','verifiedEmployee','dept','divisionNames'));
@@ -197,7 +268,7 @@ public function departments()
             $employee->save();
         });
 
-        return redirect()->route('expenses.index')->with('success','Expense saved successfully.');
+        return redirect()->route('expenses.create')->with('success','Expense saved successfully.');
     }
 
     public function submitForApproval(Request $request)
@@ -255,7 +326,7 @@ public function departments()
             new ExpenseApprovalRequest($pendingExpense, $approveUrl, $rejectUrl)
         );
 
-        return redirect()->route('expenses.index')->with('success', 'Expense submitted for approval.');
+        return redirect()->route('expenses.create')->with('success', 'Expense submitted for approval.');
     }
 
     public function approve($token)
@@ -327,20 +398,34 @@ public function departments()
 
         return redirect()->route('expenses.index')->with('error', 'Expense rejected.');
     }
-public function myHistory(Request $request)
-{
-    $user = auth()->user();
-    $employee = Employee::findOrFail($user->id);
 
+public function my(Request $request)
+{
+    // Get verified employee ID from session
+    $employeeId = session('verified_employee_id');
+
+    if (!$employeeId) {
+        return redirect()->route('verify.form')->with('error', 'Please verify first.');
+    }
+
+    // Fetch employee record
+    $employee = Employee::find($employeeId);
+
+    if (!$employee) {
+        return back()->with('error', 'Employee record not found.');
+    }
+
+    // Base expense query
     $query = Expense::where('employee_id', $employee->id)
         ->with('employee')
         ->orderBy('created_at', 'desc');
 
-    // Apply date filter if provided
+    // Date filter (optional)
     if ($request->start_date && $request->end_date) {
         $query->whereBetween('date', [$request->start_date, $request->end_date]);
     }
 
+    // Group expenses by category
     $expenses = $query->get()->groupBy('expense_category');
 
     // Totals per category
@@ -356,18 +441,26 @@ public function myHistory(Request $request)
         SUM(amount) as overall
     ")->first()->toArray();
 
+    // Calculate balances
     $totalFundsAdded = $employee->initial_balance +
         $employee->fundAllocations()->sum('amount');
 
     $totalExpenseUsed = $totals['overall'] ?? 0;
     $remainingBalance = $employee->remaining_balance;
 
-    // NEW: get department and project from request, default null
+    // Optional department/project filter
     $department = $request->department ?? null;
     $project = $request->project ?? null;
 
-    return view('expenses.my-history', compact(
-        'employee', 'expenses', 'totals', 'totalFundsAdded', 'totalExpenseUsed', 'remainingBalance', 'department', 'project'
+    return view('my', compact(
+        'employee',
+        'expenses',
+        'totals',
+        'totalFundsAdded',
+        'totalExpenseUsed',
+        'remainingBalance',
+        'department',
+        'project'
     ));
 }
 
@@ -387,6 +480,17 @@ public function projectsByDepartment($department)
         ->get();
 
     return view('expenses.projects-by-department', compact('projects','department'));
+}
+
+public function teamprojectsByDepartment($department)
+{
+    $projects = Expense::where('division_code', $department)
+        ->select('project_name', DB::raw('SUM(amount) as total_amount'))
+        ->groupBy('project_name')
+        ->orderBy('project_name')
+        ->get();
+
+    return view('expenses.teamprojects-by-department', compact('projects','department'));
 }
 
 public function expensesByProject(Request $request, $department, $project)
@@ -420,6 +524,117 @@ public function expensesByProject(Request $request, $department, $project)
 }
 
 
+public function edit($id)
+{
+    $expense = Expense::findOrFail($id);
+    $employees = Employee::where('department', $expense->division_code)->orderBy('name')->get();
+
+    $divisionNames = [
+        'OES' => 'Oya Engineering Service ',
+        'OTT'  => 'Oya Travel and Tourism',
+        'AT'  => 'Abdullah Traders ',
+        'OT'  => 'Oya Technologies ',
+        'OTR' => 'Oya Training ',
+    ];
+
+    return view('expenses.edit', compact('expense', 'employees', 'divisionNames'));
+}
+
+public function update(Request $request, $id)
+{
+    $expense = Expense::findOrFail($id);
+
+    $request->validate([
+        'employee_id'                => 'required|exists:employees,id',
+        'date'                       => 'required|date',
+        'approved_by'                => 'nullable|string|max:190',
+        'project_name'               => 'required|string|max:255',
+        'client_name'                => 'nullable|string|max:255',
+        'po_number'                  => 'nullable|string|max:255',
+        'expense_category'           => 'required|string|max:255',
+        'expense_subcategory'        => 'nullable|string|max:255',
+        'expense_nested_subcategory' => 'nullable|string|max:255',
+        'amount'                     => 'required|numeric|min:1',
+        'bill_status'                => 'required|in:Available,Not Available,Pending',
+        'mode_of_payment'            => 'required|in:Cash,Cheque,Online',
+        'paid_by'                    => 'required|string|max:255',
+        'paid_by_other'              => 'nullable|string|max:255',
+        'comment'                    => 'nullable|string',
+    ]);
+
+    DB::transaction(function () use ($expense, $request) {
+        // Adjust employee balances if amount changed
+        if ($expense->amount != $request->amount) {
+            $diff = $expense->amount - $request->amount;
+            $employee = Employee::findOrFail($expense->employee_id);
+            $employee->remaining_balance += $diff;
+            $employee->save();
+        }
+
+        $expense->update([
+            'employee_id'                => $request->employee_id,
+            'date'                       => $request->date,
+            'approved_by'                => $request->approved_by,
+            'project_name'               => $request->project_name,
+            'client_name'                => $request->client_name,
+            'po_number'                  => $request->po_number,
+            'expense_category'           => $request->expense_category,
+            'expense_subcategory'        => $request->expense_subcategory,
+            'expense_nested_subcategory' => $request->expense_nested_subcategory,
+            'amount'                     => $request->amount,
+            'bill_status'                => $request->bill_status,
+            'mode_of_payment'            => $request->mode_of_payment,
+            'paid_by'                    => $request->paid_by,
+            'paid_by_other'              => $request->paid_by_other,
+            'comment'                    => $request->comment,
+        ]);
+    });
+
+    return redirect()->route('expenses.index')->with('success', 'Expense updated successfully.');
+}
+public function destroy($id)
+{
+    try {
+        $expense = Expense::findOrFail($id);
+        
+        DB::transaction(function () use ($expense) {
+            // Restore employee balance
+            $employee = Employee::find($expense->employee_id);
+            if ($employee) {
+                $employee->remaining_balance += $expense->amount;
+                $employee->save();
+            }
+
+            $expense->delete();
+        });
+
+        return redirect()->route('expenses.index')->with('success', 'Expense deleted successfully.');
+    } catch (\Exception $e) {
+        return redirect()->route('expenses.index')->with('error', 'Failed to delete expense: '.$e->getMessage());
+    }
+}
+
+public function ocrParse(Request $request)
+{
+    $text = $request->input('ocr_text', '');
+    $filename = null;
+
+    if ($request->hasFile('bill_photo')) {
+        $file = $request->file('bill_photo');
+        $filename = $file->getClientOriginalName();
+        if (empty($text)) {
+            $text = @file_get_contents($file->getRealPath()) ?: '';
+        }
+    }
+
+    $parser = new \App\Services\BillOCRParser();
+    $fields = $parser->parse($text, $filename);
+
+    return response()->json([
+        'success' => true,
+        'data' => $fields
+    ]);
+}
 
 }
 

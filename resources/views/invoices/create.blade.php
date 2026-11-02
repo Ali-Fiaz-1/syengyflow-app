@@ -1,147 +1,290 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocentra Group - Invoice Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #3498db;
-            --secondary-color: #2c3e50;
-            --accent-color: #e74c3c;
-            --light-bg: #f8f9fa;
-            --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        body {
-            background-color: #f5f7fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        .invoice-card {
-            border-radius: 10px;
-            box-shadow: var(--card-shadow);
-            border: none;
-            overflow: hidden;
-        }
-        .card-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 1.5rem;
-        }
-        .verified-badge {
-            background-color: #2ecc71;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-        .form-label {
-            font-weight: 600;
-            color: var(--secondary-color);
-            margin-bottom: 0.5rem;
-        }
-        .form-control, .form-select {
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            border: 1px solid #ddd;
-            transition: all 0.3s;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
-        }
-        .btn-primary {
-            background-color: var(--primary-color);
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        .btn-primary:hover {
-            background-color: #2980b9;
-            transform: translateY(-2px);
-        }
-        .btn-outline-secondary {
-            border-radius: 8px;
-            padding: 0.75rem 1.5rem;
-        }
-        .balance-display {
-            background-color: white;
-            border-radius: 8px;
-            padding: 1rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            margin-bottom: 1.5rem;
-        }
-        .section-title {
-            color: var(--secondary-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-        .dynamic-field {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-        .error-message {
-            color: var(--accent-color);
-            font-size: 0.875rem;
-            margin-top: 0.25rem;
-        }
-        .is-invalid {
-            border-color: var(--accent-color) !important;
-        }
-        .alert-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            min-width: 300px;
-        }
-        .btn-approval {
-            background-color: #f39c12;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        .btn-approval:hover {
-            background-color: #e67e22;
-            transform: translateY(-2px);
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .invoice-logo {
-            max-height: 60px;
-        }
-        .invoice-number {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--secondary-color);
-        }
-    </style>
-</head>
-<body>
+
+    @extends('employeeheader')
+
+@section('title', 'Employee Dashboard - syergyflow ')
+
+@section('content')
+ <style>
+/* Base Styles & Utilities */
+:root {
+    --color-primary: #1e88e5; /* A vibrant, professional blue */
+    --color-secondary: #546e7a;
+    --color-success: #43a047;
+    --color-background: #f8f9fa; /* Lighter background for a cleaner look */
+    --color-card-bg: #ffffff;
+    --color-border: #e0e0e0; /* Softer border color */
+    --color-text-dark: #212529;
+    --color-text-muted: #757575;
+    --shadow-subtle: 0 6px 15px -3px rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.04);
+    --radius-default: 0.75rem; /* More pronounced rounded corners */
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Modern, readable font */
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+}
+
+.p-6 {
+    padding: 1.5rem;
+}
+
+/* --- Card & Layout --- */
+
+.container {
+    max-width: 1000px; /* Slightly wider form for desktop professionalism */
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.invoice-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-subtle);
+    overflow: hidden;
+}
+
+/* --- Header & Title Bar --- */
+
+.card-header {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb); /* Light gradient header */
+    padding: 1.5rem;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.card-header .d-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 1rem;
+}
+
+.invoice-logo {
+    max-width: 150px;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.card-header p {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+
+/* --- Verification & Status Block --- */
+
+.balance-display {
+    padding: 1rem;
+    background-color: #f5f5f5; /* Subtle separation */
+    border-radius: var(--radius-default);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--color-border);
+}
+
+.balance-display .d-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 1rem;
+}
+
+.verified-badge {
+    color: var(--color-success);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.invoice-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* --- Section Titles --- */
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+/* --- Form Grid & Responsiveness (Key to fully responsive design) --- */
+
+.row.g-3 {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr; /* Default: Single column for mobile */
+}
+
+/* Medium screens and up (Project/Payment sections: 3 columns) */
+@media (min-width: 768px) {
+    .row.g-3:has(.col-md-4) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Medium screens and up (Invoice Info/Email sections: 2 columns) */
+@media (min-width: 768px) {
+    .row.g-3:has(.col-md-6) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Full width element override */
+.row.g-3 .col-12 {
+    grid-column: 1 / -1; /* Spans all columns */
+}
+
+/* --- Form Controls --- */
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+}
+
+.form-control, .form-select, select[name="payment_mode"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-card-bg);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.form-control:focus, .form-select:focus, select[name="payment_mode"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+    outline: none;
+}
+
+/* Input Group Styling for PKR */
+.input-group {
+    display: flex;
+}
+.input-group-text {
+    background-color: #f0f0f0;
+    border: 1px solid var(--color-border);
+    border-right: none;
+    padding: 0.75rem 1rem;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    color: var(--color-secondary);
+}
+.input-group input {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* --- Buttons --- */
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-card-bg);
+}
+
+.btn-approval {
+    background-color: var(--color-primary);
+    color: var(--color-card-bg);
+    box-shadow: 0 4px 10px rgba(30, 136, 229, 0.3);
+}
+
+.btn-approval:hover {
+    background-color: #1565c0;
+    box-shadow: 0 6px 15px rgba(30, 136, 229, 0.4);
+}
+
+/* --- Mobile Specific Overrides --- */
+
+@media (max-width: 767px) {
+    .p-6 {
+        padding: 1rem;
+    }
+    
+    /* Stacking Header Elements */
+    .card-header .d-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    .card-header .text-end {
+        text-align: center !important;
+    }
+    
+    /* Stacking Status Block Elements */
+    .balance-display .d-flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .balance-display .d-flex > div {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+    .balance-display .text-end {
+        text-align: left !important;
+    }
+    
+    /* Full width buttons on small screens */
+    .d-flex.justify-content-between.mt-4 {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .btn {
+        width: 100%;
+    }
+}
+  </style>
+  <div class="layout">
+   
+<main class="flex-1 md:p-6 p-0">
     <div class="alert-container"></div>
     <div class="container py-4">
         <div class="row justify-content-center">
-            <div class="col-lg-10">
+            <div class="col-lg-10 col-md-12">
                 <div class="invoice-card">
                     <div class="card-header">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <h2 class="mb-0"><i class="fas fa-file-invoice me-2"></i>Ocentra Group - Invoice</h2>
+                                <h2 class="mb-0"><i class="fas fa-file-invoice me-2"></i>syergyflow  - Invoice</h2>
                                 <p class="mb-0 mt-1">Create a new invoice for client billing</p>
                             </div>
-                            <div class="text-end">
-                                <img src="https://via.placeholder.com/150x60?text=Ocentra+Group" alt="Ocentra Group Logo" class="invoice-logo">
-                            </div>
+                           
                         </div>
                     </div>
                     <div class="card-body p-4">
+                        @include('ai-form-helper', ['formType' => 'invoice'])
                         @if ($errors->any())
                             <div class="alert alert-danger">
                                 <ul class="mb-0">
@@ -152,12 +295,11 @@
                             </div>
                         @endif
 
-                        <!-- Verification Status -->
                         <div class="balance-display mb-4">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="verified-badge me-2"><i class="fas fa-check-circle me-1"></i>Verified</span>
-                                    <strong>{{ $verifiedEmployee->name }}</strong> 
+                                    <strong>{{ $verifiedEmployee->name }}</strong>
                                     <span class="text-muted">({{ $verifiedEmployee->employee_id }})</span>
                                 </div>
                                 <div class="text-end">
@@ -213,22 +355,13 @@
                                     <input class="form-control auto-fill-field" id="po_number" name="po_number" readonly>
                                 </div>
                             </div>
-
-    <div class="col-md-4">
-    <input type="hidden" class="form-control" id="po_amount_display" readonly>
-    <input  type="hidden" name="po_amount" id="po_amount">
-</div>
-
-<div class="col-md-4">
-    <input type="hidden" class="form-control" id="total_received_display" readonly>
-    <input type="hidden" name="total_received" id="total_received">
-</div>
-
-<div class="col-md-4">
-    <input type="hidden" class="form-control" id="remaining_amount_display" readonly>
-    <input type="hidden" name="remaining_amount" id="remaining_amount">
-</div>
-
+                            
+                            <input type="hidden" id="po_amount_display" readonly>
+                            <input type="hidden" name="po_amount" id="po_amount">
+                            <input type="hidden" id="total_received_display" readonly>
+                            <input type="hidden" name="total_received" id="total_received">
+                            <input type="hidden" id="remaining_amount_display" readonly>
+                            <input type="hidden" name="remaining_amount" id="remaining_amount">
 
 
                             <h5 class="section-title"><i class="fas fa-money-bill-wave me-2"></i>Payment Information</h5>
@@ -245,10 +378,10 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Mode of Payment <span class="text-danger">*</span></label>
-                                    <select name="payment_mode" required>
-                                        <option value="Cash">Cash</option>
-                                        <option value="Cheque">Cheque</option>
-                                        <option value="Online">Online</option>
+                                    <select class="form-select @error('payment_mode') is-invalid @enderror" name="payment_mode" required>
+                                        <option value="Cash" {{ old('payment_mode') == 'Cash' ? 'selected' : '' }}>Cash</option>
+                                        <option value="Cheque" {{ old('payment_mode') == 'Cheque' ? 'selected' : '' }}>Cheque</option>
+                                        <option value="Online" {{ old('payment_mode') == 'Online' ? 'selected' : '' }}>Online</option>
                                     </select>
                                     @error('payment_mode')
                                         <div class="error-message">{{ $message }}</div>
@@ -259,13 +392,15 @@
                                     <input class="form-control" type="date" name="due_date" value="{{ old('due_date', date('Y-m-d', strtotime('+30 days'))) }}">
                                 </div>
                             </div>
-
-                            <div class="col-md-6 mb-4">
-                                <label class="form-label">Your Email <span class="text-danger">*</span></label>
-                                <input type="email" class="form-control" name="user_email" value="{{ old('user_email') }}" required>
-                                @error('user_email')
-                                    <div class="text-danger small">{{ $message }}</div>
-                                @enderror
+                            
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Your Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control @error('user_email') is-invalid @enderror" name="user_email" value="{{ old('user_email') }}" required>
+                                    @error('user_email')
+                                        <div class="error-message">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
                             <div class="row g-3 mb-4">
@@ -292,8 +427,14 @@
             </div>
         </div>
     </div>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- html2canvas for capturing HTML content -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Sidebar Toggle Script -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const department = "{{ $dept }}";
@@ -486,5 +627,4 @@ document.addEventListener('DOMContentLoaded', function() {
     loadProjects();
 });
 </script>
-</body>
-</html>
+@endsection

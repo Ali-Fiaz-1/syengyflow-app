@@ -1,9 +1,14 @@
+@extends('dashboard-sidebar')
+
+@section('title', 'Employee Dashboard - syergyflow ')
+
+@section('content')
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Departments - Ocentra Group</title>
+    <title>Departments - syergyflow </title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -23,7 +28,6 @@
             background: var(--bg);
             font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
-            padding: 20px;
         }
 
         .departments-container {
@@ -328,7 +332,7 @@
                   <div class="stat-icon">
                     <i class="fas fa-building"></i>
                 </div>
-                <div class="stat-label">Ocentra Group</div>
+                <div class="stat-label">syergyflow </div>
             </div>
         </div>
 
@@ -447,3 +451,5 @@
     </script>
 </body>
 </html>
+
+@endsection

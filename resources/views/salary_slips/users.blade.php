@@ -1,11 +1,16 @@
+
+
+
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users Management - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>@yield('title', 'syergyflow  Dashboard')</title>
+
+    {{-- Tailwind CSS CDN --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             background: #f8fafc;
@@ -13,11 +18,7 @@
             min-height: 100vh;
         }
 
-        .dashboard-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
+      
 
         /* Header Styles */
         .dashboard-header {
@@ -373,8 +374,15 @@
         }
     </style>
 </head>
-<body>
-    <div class="dashboard-container">
+
+@extends('dashboard-sidebar')
+
+@section('title', 'Purchase Orders by Department')
+
+@section('content')
+
+  
+  <div class="dashboard-container">
         <!-- Header -->
         <div class="dashboard-header">
             <h1 class="dashboard-title">
@@ -403,7 +411,7 @@
                     <div class="stat-icon">
                         <i class="fas fa-building"></i>
                     </div>
-                    <div class="stat-label">Ocentra Group</div>
+                    <div class="stat-label">syergyflow </div>
                 </div>
             </div>
         </div>
@@ -492,26 +500,8 @@
             @endif
         </div>
     </div>
+@endsection
 
-    <script>
-        // Search functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchInput = document.querySelector('.search-input');
-            const tableRows = document.querySelectorAll('.users-table tbody tr');
-            
-            searchInput.addEventListener('input', function(e) {
-                const searchTerm = e.target.value.toLowerCase();
-                
-                tableRows.forEach(row => {
-                    const text = row.textContent.toLowerCase();
-                    if (text.includes(searchTerm)) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
-                });
-            });
-        });
-    </script>
-</body>
-</html>
+
+
+

@@ -1,22 +1,25 @@
+
+
+
+
+
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users Management - Ocentra Group</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>@yield('title', 'synergyflow Dashboard')</title>
+
+    {{-- Tailwind CSS CDN --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             background: #f8fafc;
             font-family: 'Inter', sans-serif;
         }
         
-        .dashboard-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
+        
         
         .header-card {
             background: white;
@@ -257,7 +260,13 @@
         }
     </style>
 </head>
-<body>
+
+@extends('dashboard-sidebar')
+
+@section('title', 'Purchase Orders by Department')
+
+@section('content')
+
     <div class="dashboard-container">
         <!-- Header -->
         <div class="header-card">
@@ -296,7 +305,7 @@
                 <div class="stat-icon">
                     <i class="fas fa-building"></i>
                 </div>
-                <div class="stat-label">Ocentra Group</div>
+                <div class="stat-label">syergyflow </div>
             </div>
         </div>
 
@@ -393,5 +402,9 @@
             });
         });
     </script>
-</body>
-</html>
+
+@endsection
+
+
+
+

@@ -75,7 +75,7 @@ class ProductController extends Controller
         ]);
         $product=Product::findOrFail($id);
        $product->update($validated);
-        return redirect()->route('products.index')->with('success','Product created successfully');
+        return redirect()->route('products.index')->with('success','Product updated successfully');
     }
 
     /**

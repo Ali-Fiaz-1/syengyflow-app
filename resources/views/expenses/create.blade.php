@@ -3,412 +3,490 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocentra Group - Expense Form</title>
+    <title>syergyflow  - Expense Form</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Your existing CSS remains the same */
-        :root {
-            --primary-color: #3498db;
-            --secondary-color: #2c3e50;
-            --accent-color: #e74c3c;
-            --light-bg: #f8f9fa;
-            --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        
-        body {
-            background-color: #f5f7fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .expense-card {
-            border-radius: 10px;
-            box-shadow: var(--card-shadow);
-            border: none;
-            overflow: hidden;
-        }
-        
-        .card-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 1.5rem;
-        }
-        
-        .verified-badge {
-            background-color: #2ecc71;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-        
-        .form-label {
-            font-weight: 600;
-            color: var(--secondary-color);
-            margin-bottom: 0.5rem;
-        }
-        
-        .form-control, .form-select {
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            border: 1px solid #ddd;
-            transition: all 0.3s;
-        }
-        
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
-        }
-        
-        .btn-primary {
-            background-color: var(--primary-color);
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        
-        .btn-primary:hover {
-            background-color: #2980b9;
-            transform: translateY(-2px);
-        }
-        
-        .btn-outline-secondary {
-            border-radius: 8px;
-            padding: 0.75rem 1.5rem;
-        }
-        
-        .balance-display {
-            background-color: white;
-            border-radius: 8px;
-            padding: 1rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            margin-bottom: 1.5rem;
-        }
-        
-        .balance-amount {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-        
-        .section-title {
-            color: var(--secondary-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-        
-        .dynamic-field {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-        
-        .error-message {
-            color: var(--accent-color);
-            font-size: 0.875rem;
-            margin-top: 0.25rem;
-        }
-        
-        .is-invalid {
-            border-color: var(--accent-color) !important;
-        }
-        
-        .alert-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            min-width: 300px;
-        }
-        
-        .btn-approval {
-            background-color: #f39c12;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        
-        .btn-approval:hover {
-            background-color: #e67e22;
-            transform: translateY(-2px);
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+       /* --- Amazing & Modern Design Palette --- */
+:root {
+    --color-neutral-dark: #2c3e50; /* Deep navy for primary text and elements */
+    --color-neutral-light: #ecf0f1; /* Off-white/light grey for backgrounds */
+    --color-accent: #e67e22; /* A warm, sophisticated orange for primary actions */
+    --color-success: #27ae60;
+    --color-card-bg: #ffffff;
+    --color-border: #dcdde1; /* Very subtle border */
+    --color-text-muted: #95a5a6;
+    --shadow-elevated: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 5px 15px -3px rgba(0, 0, 0, 0.05);
+    --radius-large: 1.25rem; /* Smoother, larger radius */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* A more modern, geometric font */
+    background-color: var(--color-neutral-light);
+    color: var(--color-neutral-dark);
+}
+
+
+
+/* --- Card & Layout --- */
+
+.container {
+    max-width: 1100px; /* Slightly wider */
+    padding: 3rem 0;
+}
+
+.expense-card { 
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-elevated); /* Elevated, subtle shadow */
+    overflow: hidden;
+}
+
+/* --- Header & Title Bar --- */
+
+.card-header {
+    background: var(--color-neutral-dark); 
+    padding: 2rem;
+    border-bottom: 5px solid var(--color-accent);
+    color: white;
+}
+
+.card-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* History Button Styling */
+.btn-light {
+    color: white;
+    background-color: transparent;
+    border: 2px solid white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.btn-light:hover {
+    background-color: white;
+    color: var(--color-neutral-dark);
+}
+
+/* --- Verification & Balance Block --- */
+
+.balance-display {
+    padding: 1.5rem 2rem;
+    background-color: #f6f7f8; /* Soft background contrast */
+    border-radius: var(--radius-large);
+    margin-bottom: 2rem;
+    border: 1px solid var(--color-border);
+}
+
+.verified-badge {
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.balance-amount {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-accent);
+}
+
+/* --- Section Titles --- */
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-neutral-dark);
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--color-border); /* Subtle line */
+}
+
+/* --- Form Controls --- */
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-neutral-dark);
+    opacity: 0.8;
+}
+
+.form-control, .form-select {
+    padding: 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 0.75rem;
+    background-color: #fdfdfd;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
+}
+
+/* Input Group Styling for PKR */
+.input-group-text {
+    background-color: var(--color-accent);
+    color: white;
+    border: 2px solid var(--color-accent);
+    padding: 1rem;
+    border-top-left-radius: 0.75rem;
+    border-bottom-left-radius: 0.75rem;
+    font-weight: 700;
+}
+.input-group input {
+    border-left: none;
+}
+
+/* --- Buttons --- */
+
+.btn {
+    padding: 1rem 2rem;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    border: 2px solid var(--color-text-muted);
+    color: var(--color-text-muted);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--color-text-muted);
+    color: white;
+}
+
+.btn-approval {
+    background-color: var(--color-accent);
+    color: white;
+    box-shadow: 0 8px 20px rgba(230, 126, 34, 0.4);
+}
+
+.btn-approval:hover {
+    background-color: #d35400; /* Darker shade of accent */
+    box-shadow: 0 10px 25px rgba(230, 126, 34, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Info Badges */
+.badge.bg-primary { background-color: var(--color-neutral-dark) !important; font-weight: 600; }
+.badge.bg-secondary { background-color: var(--color-text-muted) !important; font-weight: 600; }
+.badge.bg-info { background-color: #3498db !important; font-weight: 600; }
+
+/* --- Responsiveness (CSS Grid rules are carried over) --- */
+
+.row.g-3 {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr; /* Default: Single column for mobile */
+}
+
+/* Desktop Grid Rules (Adjusting for the expense form structure) */
+@media (min-width: 768px) {
+    /* Basic Info Section: 2 wide + 1 + 1 columns */
+    .row.g-3:has(> .col-md-6:first-child) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .row.g-3:has(> .col-md-6:first-child) > .col-md-6 {
+        grid-column: span 2;
+    }
+    .row.g-3:has(> .col-md-6:first-child) > .col-md-3 {
+        grid-column: span 1;
+    }
+
+    /* Project/Expense Details Sections: 3 columns */
+    .row.g-3:has(> .col-md-4) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Payment Details Section: 2 columns */
+    .row.g-3:has(> .col-md-6) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Overrides for Clean Stacking */
+@media (max-width: 767px) {
+    .p-6 { padding: 1rem; }
+    
+    .card-header .d-flex,
+    .balance-display .d-flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .btn-light {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .balance-display .text-end {
+        text-align: center !important;
+    }
+    
+    .d-flex.justify-content-between.mt-4 {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .btn {
+        width: 100%;
+    }
+}
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.0/dist/tesseract.min.js"></script>
 </head>
 <body>
     <!-- Alert Container for displaying messages -->
-    <div class="alert-container"></div>
+       @extends('employeeheader')
+
+@section('title', 'Employee Dashboard - syergyflow ')
+
+@section('content')
+
+    <!-- Header -->
+      @if(session('success'))
+                        <div class="alert alert-success">{{ session('success') }}</div>
+                    @endif
+<main class="flex-1 p-2 lg:p-10">
+  <div class="max-w-6xl mx-auto">
+    <div class="alert-container mb-6"></div>
     
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                <div class="card expense-card">
-                    <div class="card-header">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <h2 class="mb-0"><i class="fas fa-file-invoice-dollar me-2"></i>Add New Expense</h2>
-                            <a href="{{ route('expenses.history') }}" class="btn btn-light">
-                                <i class="fas fa-history me-2"></i>View My Expense History
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="card-body p-4">
-                        <!-- Display any form errors -->
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul class="mb-0">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-                        
-                        <!-- Verification Status -->
-                        <div class="balance-display mb-4">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="verified-badge me-2"><i class="fas fa-check-circle me-1"></i>Verified</span>
-                                    <strong>{{ $verifiedEmployee->name }}</strong> 
-                                    <span class="text-muted">({{ $verifiedEmployee->employee_id }})</span>
-                                </div>
-                                <div class="text-end">
-                                    <small class="text-muted d-block">Department</small>
-                                    <span class="badge bg-secondary">{{ $dept }}</span>
-                                </div>
-                                <div class="text-end">
-                                    <small class="text-muted d-block">Remaining Balance</small>
-                                    <span class="balance-amount">{{ number_format($verifiedEmployee->remaining_balance,2) }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                     <form id="expenseForm" method="POST" action="{{ route('expenses.submitForApproval') }}">
-
-                            @csrf
-                            
-                            <!-- Hidden employee_id field (since only the verified employee can submit) -->
-                            <input type="hidden" name="employee_id" value="{{ $verifiedEmployee->id }}">
-                            <input type="hidden" name="team_lead_email" value="{{ $verifiedEmployee->teamLead->email ?? '' }}">
-                            <input type="hidden" name="team_lead_name" value="{{ $verifiedEmployee->teamLead->name ?? '' }}">
-                            
-                            <!-- Basic Information Section -->
-                            <h5 class="section-title"><i class="fas fa-info-circle me-2"></i>Basic Information</h5>
-                            <div class="row g-3 mb-4">
-                                <div class="col-md-6">
-                                    <label class="form-label">Division</label>
-                                    <input class="form-control" value="{{ $divisionNames[$dept] }} ({{ $dept }})" disabled>
-                                </div>
-
-                                <div class="col-md-3">
-                                    <label class="form-label">Date <span class="text-danger">*</span></label>
-                                    <input class="form-control @error('date') is-invalid @enderror" type="date" name="date" value="{{ old('date', date('Y-m-d')) }}" required>
-                                    @error('date')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-3">
-                                    <label class="form-label">Approved By</label>
-                                    <input class="form-control @error('approved_by') is-invalid @enderror" name="approved_by" value="{{ old('approved_by') }}" placeholder="Manager/Director">
-                                    @error('approved_by')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <!-- Project Information -->
-                                <div class="col-md-4">
-                                    <label class="form-label">Project Name <span class="text-danger">*</span></label>
-                                    <select class="form-select @error('project_name') is-invalid @enderror" name="project_name" id="project_name" required>
-                                        <option value="">Select Project</option>
-                                        <!-- Projects will be loaded via AJAX -->
-                                    </select>
-                                    @error('project_name')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <!-- Client Name (Auto-filled) -->
-                                <div class="col-md-4">
-                                    <label class="form-label">Client Name</label>
-                                    <input class="form-control auto-fill-field" id="client_name" name="client_name" readonly>
-                                    <input type="hidden" name="po_id" id="po_id">
-                                </div>
-
-                                <!-- PO Number (Auto-filled) -->
-                                <div class="col-md-4">
-                                    <label class="form-label">PO Number</label>
-                                    <input class="form-control auto-fill-field" id="po_number" name="po_number" readonly>
-                                </div>
-                            </div>
-
-                            <!-- Employee and Team Lead Info -->
-                            <div class="row mb-4">
-                                <div class="col-md-6">
-                                    <small class="text-muted d-block">Employee</small>
-                                    <span class="badge bg-primary">
-                                        {{ $verifiedEmployee->name ?? 'Not Assigned' }}
-                                    </span>
-                                    <br>
-                                    <small class="text-muted">{{ $verifiedEmployee->employee_email ?? '' }}</small>
-                                </div>
-                                <div class="col-md-6 text-end">
-                                    <small class="text-muted d-block">Team Lead</small>
-                                    <span class="badge bg-info">
-                                        {{ $verifiedEmployee->teamLead->name ?? 'Not Assigned' }}
-                                    </span>
-                                    <br>
-                                    <small class="text-muted">{{ $verifiedEmployee->teamLead->email ?? '' }}</small>
-                                </div>
-                            </div>
-
-                            <!-- Expense Details Section -->
-                            <h5 class="section-title"><i class="fas fa-receipt me-2"></i>Expense Category</h5>
-                            <div class="expense-category">
-                                <div class="row g-3 mb-3">
-                                    <div class="col-md-12">
-                                        <label class="form-label">Expense Category <span class="text-danger">*</span></label>
-                                        <select class="form-select" name="expense_category" id="expense_category" required>
-                                            <option value="">Select Category</option>
-                                            <option value="Office_Expense">Office Expense</option>
-                                            <option value="Project_Expense">Project Expense</option>
-                                            <option value="Personal_Expense">Personal Expense</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                
-                                <!-- Subcategory - Will be populated dynamically -->
-                                <div class="row g-3 mb-3" id="subcategory-container" style="display: none;">
-                                    <div class="col-md-12">
-                                        <label class="form-label">Subcategory <span class="text-danger">*</span></label>
-                                        <select class="form-select" name="expense_subcategory" id="expense_subcategory" required>
-                                            <option value="">Select Subcategory</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                
-                                <!-- Nested Subcategory - Will be populated dynamically -->
-                                <div class="row g-3 mb-3" id="nested-subcategory-container" style="display: none;">
-                                    <div class="col-md-12">
-                                        <label class="form-label">Specific Expense <span class="text-danger">*</span></label>
-                                        <select class="form-select" name="expense_nested_subcategory" id="expense_nested_subcategory" required>
-                                            <option value="">Select Specific Expense</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Expense Amount and Details -->
-                            <div class="row g-3 mb-4">
-                                <div class="col-md-3">
-                                    <label class="form-label">Expense Amount <span class="text-danger">*</span></label>
-                                    <div class="input-group">
-                                        <span class="input-group-text">PKR</span>
-                                        <input class="form-control @error('amount') is-invalid @enderror" type="number" step="0.01" min="1" name="amount" value="{{ old('amount') }}" required>
-                                    </div>
-                                    @error('amount')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-3">
-                                    <label class="form-label">Bill Status <span class="text-danger">*</span></label>
-                                    <select class="form-select @error('bill_status') is-invalid @enderror" name="bill_status" required>
-                                        <option value="Available" {{ old('bill_status') == 'Available' ? 'selected' : '' }}>Available</option>
-                                        <option value="Not Available" {{ old('bill_status') == 'Not Available' ? 'selected' : '' }}>Not Available</option>
-                                        <option value="Pending" {{ old('bill_status') == 'Pending' ? 'selected' : '' }}>Pending</option>
-                                    </select>
-                                    @error('bill_status')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-3">
-                                    <label class="form-label">Mode of Payment <span class="text-danger">*</span></label>
-                                    <select class="form-select @error('mode_of_payment') is-invalid @enderror" name="mode_of_payment" required>
-                                        <option value="Cash" {{ old('mode_of_payment') == 'Cash' ? 'selected' : '' }}>Cash</option>
-                                        <option value="Cheque" {{ old('mode_of_payment') == 'Cheque' ? 'selected' : '' }}>Cheque</option>
-                                        <option value="Online" {{ old('mode_of_payment') == 'Online' ? 'selected' : '' }}>Online</option>
-                                    </select>
-                                    @error('mode_of_payment')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-3">
-                                    <label class="form-label">Status <span class="text-danger">*</span></label>
-                                    <select class="form-select @error('status') is-invalid @enderror" name="status" required>
-                                        <option value="Pending" {{ old('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
-                                        <option value="Active" {{ old('status') == 'Active' ? 'selected' : '' }}>Active</option>
-                                        <option value="Complete" {{ old('status') == 'Complete' ? 'selected' : '' }}>Complete</option>
-                                    </select>
-                                    @error('status')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                            </div>
-                            
-                            <!-- Payment Details Section -->
-                            <h5 class="section-title"><i class="fas fa-money-bill-wave me-2"></i>Payment Details</h5>
-                            <div class="row g-3 mb-4">
-                                <div class="col-md-6">
-                                    <label class="form-label">Paid By <span class="text-danger">*</span></label>
-                                    <select class="form-select @error('paid_by') is-invalid @enderror" name="paid_by" id="paid_by" required>
-                                        <option value="">Select</option>
-                                        <option {{ old('paid_by') == 'Qamar Hassan Iqbal' ? 'selected' : '' }}>Qamar Hassan Iqbal</option>
-                                        <option {{ old('paid_by') == 'Account Handler' ? 'selected' : '' }}>Account Handler</option>
-                                        <option {{ old('paid_by') == 'Office Boy' ? 'selected' : '' }}>Office Boy</option>
-                                        <option {{ old('paid_by') == 'Receptionist' ? 'selected' : '' }}>Receptionist</option>
-                                        <option {{ old('paid_by') == 'Ocentra Group' ? 'selected' : '' }}>Ocentra Group</option>
-                                        <option {{ old('paid_by') == 'Abdullah Traders' ? 'selected' : '' }}>Abdullah Traders</option>
-                                        <option {{ old('paid_by') == 'Ocentra Technologies' ? 'selected' : '' }}>Ocentra Technologies</option>
-                                        <option {{ old('paid_by') == 'Ocentra Training' ? 'selected' : '' }}>Ocentra Training</option>
-                                        <option value="other" {{ old('paid_by') == 'other' ? 'selected' : '' }}>Other</option>
-                                    </select>
-                                    @error('paid_by')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6 dynamic-field" id="paidByOtherWrap" style="display:{{ old('paid_by') == 'other' ? 'block' : 'none' }};">
-                                    <label class="form-label">Specify Other Payer</label>
-                                    <input class="form-control @error('paid_by_other') is-invalid @enderror" name="paid_by_other" value="{{ old('paid_by_other') }}" placeholder="Enter who made payment">
-                                    @error('paid_by_other')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label">Comment</label>
-                                    <textarea class="form-control @error('comment') is-invalid @enderror" name="comment" rows="3" placeholder="Optional comments about this expense">{{ old('comment') }}</textarea>
-                                    @error('comment')
-                                        <div class="error-message">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                            </div>
-                            
-                            <!-- Form Actions -->
-                            <div class="d-flex justify-content-between mt-4">
-                                <button type="reset" class="btn btn-outline-secondary">
-                                    <i class="fas fa-undo me-2"></i>Reset Form
-                                </button>
-                                <button type="submit" class="btn btn-approval" id="submitBtn">
-                                    <i class="fas fa-paper-plane me-2"></i>Submit for Approval
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+    <div class="bg-white shadow-2xl rounded-xl border border-gray-100 overflow-hidden transform transition duration-300 hover:shadow-indigo-300/50">
+      
+      <div class="bg-indigo-700 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <h2 class="text-xl md:text-3xl font-bold flex items-center gap-3 text-white">
+            <i class="fas fa-file-invoice-dollar"></i> New Expense 
+          </h2>
         </div>
+        
+        @if($verifiedEmployee->teamLead)
+        <div class="bg-white/20 text-white px-3 py-1 rounded-full font-semibold text-sm flex items-center gap-2 border border-white/50">
+          <i class="fas fa-user-tie"></i> Team Lead: {{ $verifiedEmployee->teamLead->name }}
+        </div>
+        @endif
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-8">
+        @include('ai-form-helper', ['formType' => 'expense'])
+        @if ($errors->any())
+        <div class="bg-red-50 border-l-4 border-red-500 text-red-800 rounded-lg p-4 transition-all duration-300">
+          <ul class="list-disc list-inside space-y-1">
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+        @endif
+        
+        <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-200 flex flex-col sm:flex-row sm:justify-between gap-4 items-start sm:items-center">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-green-700 font-bold flex items-center gap-1 bg-green-100 px-3 py-1 rounded-full text-sm">
+              <i class="fas fa-check-circle"></i> Verified Employee
+            </span>
+            <strong class="text-lg text-gray-800">{{ $verifiedEmployee->name }}</strong>
+            <span class="text-gray-500 text-sm">({{ $verifiedEmployee->employee_id }})</span>
+          </div>
+          <div class="text-sm text-gray-600 flex gap-6 flex-wrap mt-2 sm:mt-0">
+            <div>
+              <div class="uppercase text-xs font-medium">Department</div>
+              <span class="bg-indigo-200 text-indigo-800 px-3 py-1 rounded-lg font-semibold">{{ $dept }}</span>
+            </div>
+            <div>
+              <div class="uppercase text-xs font-medium">Remaining Balance</div>
+              <span class="font-mono text-xl text-indigo-700 font-bold">PKR {{ number_format($verifiedEmployee->remaining_balance,2) }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <form id="expenseForm" method="POST" action="{{ route('expenses.submitForApproval') }}" class="space-y-8">
+          @csrf
+          <input type="hidden" name="employee_id" value="{{ $verifiedEmployee->id }}">
+          <input type="hidden" name="team_lead_email" value="{{ $verifiedEmployee->teamLead->email ?? '' }}">
+          <input type="hidden" name="team_lead_name" value="{{ $verifiedEmployee->teamLead->name ?? '' }}">
+          
+          <!-- OCR Upload Box -->
+          <div class="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100 space-y-4 mb-6">
+            <h5 class="font-bold text-lg text-indigo-900 flex items-center gap-2">
+              <i class="fas fa-magic text-indigo-600"></i> Intelligent Expense Auto-Fill (OCR)
+            </h5>
+            <p class="text-sm text-indigo-700">
+              Upload a bill photo to automatically extract fields like client name, date, invoice amount, and expense category.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="flex-1 w-full">
+                <input type="file" id="ocr_file_input" class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-white transition focus:outline-none focus:ring-2 focus:ring-indigo-500" accept="image/*">
+              </div>
+              <button type="button" id="trigger_ocr_btn" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-lg transition duration-150 flex items-center justify-center gap-2">
+                <i class="fas fa-print"></i> Run OCR Scan
+              </button>
+            </div>
+            <!-- Progress Indicator -->
+            <div id="ocr_status_wrapper" class="hidden mt-2">
+              <div class="flex items-center gap-3 text-indigo-600 text-sm">
+                <i class="fas fa-spinner fa-spin text-lg"></i>
+                <span id="ocr_status_text">Reading bill contents...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h5 class="font-bold text-xl flex items-center gap-2 text-gray-800 border-b pb-2 mb-4">
+              <i class="fas fa-info-circle text-indigo-600"></i> Basic Information
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">Division</label>
+                <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-gray-100 focus:outline-none" value="{{ $divisionNames[$dept] }} ({{ $dept }})" disabled>
+              </div>
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">Date <span class="text-red-500">*</span></label>
+                <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 transition duration-150 ease-in-out focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 @error('date') border-red-500 ring-1 ring-red-500 @enderror" type="date" name="date" value="{{ old('date', date('Y-m-d')) }}" required>
+                @error('date') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+              </div>
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">Approved By</label>
+                <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 transition duration-150 ease-in-out focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 @error('approved_by') border-red-500 ring-1 ring-red-500 @enderror" name="approved_by" value="{{ old('approved_by') }}" placeholder="Manager/Director">
+                @error('approved_by') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <h5 class="font-bold text-xl flex items-center gap-2 text-gray-800 border-b pb-2 mb-4">
+              <i class="fas fa-project-diagram text-indigo-600"></i> Project Information
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">Project Name <span class="text-red-500">*</span></label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white transition duration-150 ease-in-out focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 @error('project_name') border-red-500 ring-1 ring-red-500 @enderror" name="project_name" id="project_name" required>
+                  <option value="">Select Project</option>
+                </select>
+                @error('project_name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+              </div>
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">Client Name</label>
+                <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-gray-100" id="client_name" name="client_name" readonly>
+                <input type="hidden" name="po_id" id="po_id">
+              </div>
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">PO Number</label>
+                <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-gray-100" id="po_number" name="po_number" readonly>
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <h5 class="font-bold text-xl flex items-center gap-2 text-gray-800 border-b pb-2 mb-4">
+              <i class="fas fa-receipt text-indigo-600"></i> Expense Category
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-start mb-1 font-medium text-gray-700">Expense Category <span class="text-red-500">*</span></label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="expense_category" id="expense_category" required>
+                  <option value="">Select Category</option>
+                  <option value="Office_Expense" {{ old('expense_category') == 'Office_Expense' ? 'selected' : '' }}>Office Expense</option>
+                  <option value="Project_Expense" {{ old('expense_category') == 'Project_Expense' ? 'selected' : '' }}>Project Expense</option>
+                  <option value="Personal_Expense" {{ old('expense_category') == 'Personal_Expense' ? 'selected' : '' }}>Personal Expense</option>
+                </select>
+              </div>
+              <div id="subcategory-container" class="hidden">
+                <label class="block text-start mb-1 font-medium text-gray-700">Subcategory <span class="text-red-500">*</span></label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="expense_subcategory" id="expense_subcategory" required>
+                  <option value="">Select Subcategory</option>
+                </select>
+              </div>
+              <div id="nested-subcategory-container" class="hidden">
+                <label class="block text-start mb-1 font-medium text-gray-700">Specific Expense <span class="text-red-500">*</span></label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="expense_nested_subcategory" id="expense_nested_subcategory" required>
+                  <option value="">Select Specific Expense</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <label class="block text-start mb-1 font-medium text-gray-700">Expense Amount <span class="text-red-500">*</span></label>
+              <div class="flex">
+                <span class="inline-flex items-center px-4 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-600 font-semibold">PKR</span>
+                <input class="flex-1 border border-gray-300 rounded-r-lg px-4 py-2.5 transition duration-150 ease-in-out focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 @error('amount') border-red-500 ring-1 ring-red-500 @enderror" type="number" step="0.01" min="1" name="amount" value="{{ old('amount') }}" required>
+              </div>
+            </div>
+            <div>
+              <label class="block text-start mb-1 font-medium text-gray-700">Bill Status <span class="text-red-500">*</span></label>
+              <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="bill_status" required>
+                <option value="Available" {{ old('bill_status') == 'Available' ? 'selected' : '' }}>Available</option>
+                <option value="Not Available" {{ old('bill_status') == 'Not Available' ? 'selected' : '' }}>Not Available</option>
+                <option value="Pending" {{ old('bill_status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-start mb-1 font-medium text-gray-700">Mode of Payment <span class="text-red-500">*</span></label>
+              <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="mode_of_payment" required>
+                <option value="Cash" {{ old('mode_of_payment') == 'Cash' ? 'selected' : '' }}>Cash</option>
+                <option value="Cheque" {{ old('mode_of_payment') == 'Cheque' ? 'selected' : '' }}>Cheque</option>
+                <option value="Online" {{ old('mode_of_payment') == 'Online' ? 'selected' : '' }}>Online</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-start mb-1 font-medium text-gray-700">Status <span class="text-red-500">*</span></label>
+              <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="status" required>
+                <option value="Pending" {{ old('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+                <option value="Active" {{ old('status') == 'Active' ? 'selected' : '' }}>Active</option>
+                <option value="Complete" {{ old('status') == 'Complete' ? 'selected' : '' }}>Complete</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-start mb-1 font-medium text-gray-700">Paid By <span class="text-red-500">*</span></label>
+              <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 appearance-none bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="paid_by" id="paid_by" required>
+                <option value="">Select</option>
+                <option {{ old('paid_by') == 'Qamar Hassan Iqbal' ? 'selected' : '' }}>Qamar Hassan Iqbal</option>
+                <option {{ old('paid_by') == 'Account Handler' ? 'selected' : '' }}>Account Handler</option>
+                <option {{ old('paid_by') == 'Office Boy' ? 'selected' : '' }}>Office Boy</option>
+                <option {{ old('paid_by') == 'Receptionist' ? 'selected' : '' }}>Receptionist</option>
+                <option {{ old('paid_by') == 'syergyflow ' ? 'selected' : '' }}>syergyflow </option>
+                <option {{ old('paid_by') == 'Abdullah Traders' ? 'selected' : '' }}>Abdullah Traders</option>
+                <option {{ old('paid_by') == 'syergyflow Technologies' ? 'selected' : '' }}>syergyflow Technologies</option>
+                <option {{ old('paid_by') == 'syergyflow Training' ? 'selected' : '' }}>syergyflow Training</option>
+                <option value="other" {{ old('paid_by') == 'other' ? 'selected' : '' }}>Other</option>
+              </select>
+            </div>
+            <div id="paidByOtherWrap" class="dynamic-field hidden">
+              <label class="block text-start mb-1 font-medium text-gray-700">Specify Other Payer</label>
+              <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="paid_by_other" value="{{ old('paid_by_other') }}" placeholder="Enter who made payment">
+            </div>
+            
+            <div class="col-span-1 sm:col-span-2">
+              <label class="block text-start mb-1 font-medium text-gray-700">Comment</label>
+              <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" name="comment" rows="3" placeholder="Optional comments about this expense">{{ old('comment') }}</textarea>
+            </div>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row justify-end gap-4 pt-4 border-t border-gray-200">
+            <button type="reset" class="w-full sm:w-auto px-8 py-3 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-100 transition duration-150 ease-in-out flex items-center justify-center gap-2">
+              <i class="fas fa-undo"></i> Reset Form
+            </button>
+            <button type="submit" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-150 ease-in-out shadow-md shadow-indigo-500/50 flex items-center justify-center gap-2">
+              <i class="fas fa-paper-plane"></i> Submit for Approval
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
+  </div>
+</main>
+
+
+  
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
@@ -1119,5 +1197,143 @@
         loadProjects();
     });
 </script>
+
+<script>
+    // ========== OCR HANDLING ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        const fileInput = document.getElementById('ocr_file_input');
+        const triggerBtn = document.getElementById('trigger_ocr_btn');
+        const statusWrapper = document.getElementById('ocr_status_wrapper');
+        const statusText = document.getElementById('ocr_status_text');
+        
+        triggerBtn.addEventListener('click', function() {
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('Please select an image file first.');
+                return;
+            }
+            
+            statusWrapper.classList.remove('hidden');
+            statusText.textContent = 'Initializing OCR Engine...';
+            triggerBtn.disabled = true;
+            
+            // First run client side OCR via Tesseract.js
+            statusText.textContent = 'Scanning document text (this might take a few seconds)...';
+            
+            const reader = new FileReader();
+            reader.onload = function() {
+                const imageSrc = reader.result;
+                
+                // Let's also prepare FormData to send to server for backend classification & backup parser
+                const formData = new FormData();
+                formData.append('bill_photo', file);
+                formData.append('_token', "{{ csrf_token() }}");
+                
+                // Check if Tesseract is defined
+                if (typeof Tesseract !== 'undefined') {
+                    Tesseract.recognize(
+                        imageSrc,
+                        'eng',
+                        { logger: m => {
+                            if (m.status === 'recognizing text') {
+                                statusText.textContent = `Scanning: ${Math.round(m.progress * 100)}%`;
+                            } else {
+                                statusText.textContent = m.status;
+                            }
+                        }}
+                    ).then(({ data: { text } }) => {
+                        console.log('OCR Text extracted locally:', text);
+                        formData.append('ocr_text', text);
+                        
+                        // Send to backend endpoint for validation & category classification
+                        statusText.textContent = 'Parsing and classifying fields...';
+                        return fetch("{{ route('expenses.ocr-parse') }}", {
+                            method: 'POST',
+                            body: formData
+                        });
+                    }).then(response => response.json())
+                    .then(res => {
+                        if (res.success && res.data) {
+                            populateFields(res.data);
+                        } else {
+                            statusText.textContent = 'Failed to parse fields. Please enter manually.';
+                        }
+                    }).catch(err => {
+                        console.error('OCR Error:', err);
+                        runBackendFallback(formData);
+                    });
+                } else {
+                    console.log('Tesseract not found, running backend OCR fallback...');
+                    runBackendFallback(formData);
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function runBackendFallback(formData) {
+            statusText.textContent = 'OCR system offline (CDN blocked or network error). Attempting backend fallback...';
+            fetch("{{ route('expenses.ocr-parse') }}", {
+                method: 'POST',
+                body: formData
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success && res.data) {
+                    populateFields(res.data);
+                } else {
+                    statusText.textContent = 'Parsing failed. Please enter manually.';
+                }
+            })
+            .catch(e => {
+                console.error('OCR Fallback Error:', e);
+                statusText.textContent = 'OCR failed. Please enter details manually.';
+            });
+        }
+
+        function populateFields(data) {
+            console.log('Populating Fields:', data);
+            if (data.client_name) {
+                document.getElementById('client_name').value = data.client_name;
+            }
+            if (data.date) {
+                document.querySelector('[name="date"]').value = data.date;
+            }
+            if (data.amount) {
+                document.querySelector('[name="amount"]').value = data.amount;
+                document.querySelector('[name="amount"]').dispatchEvent(new Event('input'));
+            }
+            if (data.expense_category) {
+                const catSelect = document.getElementById('expense_category');
+                catSelect.value = data.expense_category;
+                catSelect.dispatchEvent(new Event('change'));
+                
+                setTimeout(() => {
+                    if (data.expense_subcategory) {
+                        const subSelect = document.getElementById('expense_subcategory');
+                        subSelect.value = data.expense_subcategory;
+                        subSelect.dispatchEvent(new Event('change'));
+                        
+                        setTimeout(() => {
+                            if (data.expense_nested_subcategory) {
+                                const nestSelect = document.getElementById('expense_nested_subcategory');
+                                nestSelect.value = data.expense_nested_subcategory;
+                            }
+                        }, 150);
+                    }
+                }, 150);
+            }
+            
+            const commentField = document.querySelector('[name="comment"]');
+            commentField.value = `[Auto-filled via OCR: ${data.parsed_by || 'Verified'}]\n` + commentField.value;
+            
+            statusText.textContent = 'Successfully scanned! Fields populated.';
+            setTimeout(() => statusWrapper.classList.add('hidden'), 3000);
+            triggerBtn.disabled = false;
+        }
+    });
+</script>
+@endsection
+
 </body>
 </html>
+

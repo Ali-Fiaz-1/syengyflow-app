@@ -29,6 +29,9 @@ $table->decimal('remaining_amount', 15, 2)->nullable();
     $table->enum('mode_of_payment', ['Cash','Cheque','Online']);
     $table->text('comment')->nullable();
     $table->timestamps();
+    $table->string('status')->default('pending');
+$table->text('rejection_reason')->nullable();
+
 });
 
     }
